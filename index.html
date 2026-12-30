@@ -1,231 +1,74 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e8ee">
-<title>My Little World 2027 🌷</title>
+<meta name="theme-color" content="#3b101f">
+<title>My Little World 2027 🍷</title>
 <style>
 :root {
-  --pink:#d889a7;
-  --pale:#f8e8ee;
-  --dark:#59424d;
-  --bg:#fff9fb;
-  --white:#fff;
-  --green:#6b997c;
-  --red:#c66d78;
-  --line:#f0dce5;
+  --pink:#8f334f;
+  --pale:#f1dce3;
+  --dark:#f5eaf0;
+  --bg:#1b0b11;
+  --white:#2a111b;
+  --green:#8fc5a1;
+  --red:#e58b9c;
+  --line:#512638;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:var(--bg);
-  color:var(--dark);
-}
-header{
-  background:linear-gradient(135deg,#f5d9e4,#fff0f5);
-  padding:28px 20px 22px;
-  border-radius:0 0 28px 28px;
-}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--dark)}
+header{background:linear-gradient(135deg,#3b101f,#6b2038);padding:28px 20px 22px;border-radius:0 0 28px 28px;color:#fff}
 header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0;color:#866979}
-.date{font-size:13px;margin-top:14px}
+header p{margin:7px 0 0;color:#e7bdcc}
+.date{font-size:13px;margin-top:14px;color:#e7bdcc}
 .container{padding:18px 15px 90px;max-width:750px;margin:auto}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{
-  background:white;border:1px solid var(--line);
-  border-radius:18px;padding:16px;
-  box-shadow:0 3px 12px #e9d5df22;
-}
-.card small{color:#987d8a}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 3px 12px #00000022}
+.card small{color:#c19aaa}
 .amount{font-size:22px;font-weight:700;margin-top:8px;word-break:break-word}
 .section{margin-top:24px}
-h2{font-size:19px;margin:0 0 14px}
-h3{font-size:15px;margin:0 0 12px}
-button{
-  background:var(--pink);color:white;border:0;
-  border-radius:12px;padding:12px 15px;
-  font-size:14px;font-weight:600;cursor:pointer;
-}
-button.secondary{background:var(--pale);color:var(--dark)}
-button.delete{background:#f6e6e9;color:#a24d60}
-input,select,textarea{
-  width:100%;padding:12px;margin:5px 0 12px;
-  border:1px solid var(--line);border-radius:11px;
-  background:#fff;color:var(--dark);font:inherit;
-}
+h2{font-size:19px;margin:0 0 14px;color:#f4dce5}
+h3{font-size:15px;margin:0 0 12px;color:#f4dce5}
+button{background:var(--pink);color:white;border:0;border-radius:12px;padding:12px 15px;font-size:14px;font-weight:600;cursor:pointer}
+button.secondary{background:#492032;color:#f4dce5}
+button.delete{background:#48202d;color:#efb4c2}
+input,select,textarea{width:100%;padding:12px;margin:5px 0 12px;border:1px solid var(--line);border-radius:11px;background:#1d0c13;color:#f5eaf0;font:inherit}
+input::placeholder,textarea::placeholder{color:#9d7d8b}
 textarea{min-height:90px;resize:vertical}
-label{font-size:13px;color:#876a7b}
+label{font-size:13px;color:#c19aaa}
 form{margin-top:12px}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
-.nav{
-  position:fixed;bottom:0;left:0;right:0;
-  display:flex;overflow-x:auto;gap:5px;
-  padding:10px 8px calc(10px + env(safe-area-inset-bottom));
-  background:#fff;box-shadow:0 -3px 15px #59424d12;
-  z-index:5;
-}
-.nav button{
-  background:transparent;color:#8b6d7c;
-  padding:9px 12px;white-space:nowrap;font-size:12px;
-}
-.nav button.active{background:var(--pale);color:#a34d74}
-.item{
-  background:white;border:1px solid var(--line);
-  border-radius:13px;padding:13px;margin:9px 0;
-}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;overflow-x:auto;gap:5px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#210d16;box-shadow:0 -3px 15px #0005;z-index:5;border-top:1px solid #512638}
+.nav button{background:transparent;color:#c19aaa;padding:9px 12px;white-space:nowrap;font-size:12px}
+.nav button.active{background:#512638;color:#ffdce8}
+.item{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}
 .item strong{display:block}
-.item small{color:#987d8a}
+.item small{color:#c19aaa}
 .item .row{margin-top:9px}
 .positive{color:var(--green)}
 .negative{color:var(--red)}
-.progress{height:9px;background:#f3e2e9;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:var(--pink);border-radius:20px}
+.progress{height:9px;background:#512638;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#b45b7b;border-radius:20px}
 .hidden{display:none!important}
-.muted{color:#987d8a;font-size:13px}
+.muted{color:#c19aaa;font-size:13px}
 .center{text-align:center}
-.tag{display:inline-block;background:var(--pale);padding:5px 9px;border-radius:10px;font-size:12px}
-footer{text-align:center;font-size:12px;color:#a68b99;padding:20px}
- /* DARK BURGUNDY THEME 🍷 */
-
-:root {
-  --pink: #9F425C;
-  --pale: #3D202D;
-  --dark: #F5E6EC;
-  --bg: #1B1016;
-  --white: #291721;
-  --green: #91C6A0;
-  --red: #E58B9C;
-  --line: #50303E;
-}
-
-/* Main background */
-body {
-  background: var(--bg);
-  color: var(--dark);
-}
-
-/* Header */
-header {
-  background: linear-gradient(135deg, #4A1E30, #28131F);
-  color: #FFF0F5;
-}
-
-/* Dashboard cards */
-.card {
-  background: #291721;
-  border: 1px solid #50303E;
-  box-shadow: 0 4px 15px #00000025;
-}
-
-/* Lists and entries */
-.item {
-  background: #291721;
-  border: 1px solid #50303E;
-}
-
-/* Buttons */
-button {
-  background: #87364F;
-  color: #FFF0F5;
-}
-
-button:hover {
-  background: #A64B66;
-}
-
-button.secondary {
-  background: #482536;
-  color: #F5DCE5;
-}
-
-button.delete {
-  background: #3B1D29;
-  color: #E58B9C;
-}
-
-/* Inputs and forms */
-input, select, textarea {
-  background: #21131B;
-  color: #F5E6EC;
-  border: 1px solid #583546;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #A98B99;
-}
-
-/* Bottom navigation */
-.nav {
-  background: #24141D;
-  box-shadow: 0 -4px 20px #00000040;
-}
-
-.nav button {
-  color: #B99BA8;
-}
-
-.nav button.active {
-  background: #51283A;
-  color: #E9A9BF;
-}
-
-/* Progress bars */
-.progress {
-  background: #432735;
-}
-
-.progress div {
-  background: linear-gradient(90deg, #87364F, #D18AA3);
-}
-
-/* Tags */
-.tag {
-  background: #482536;
-  color: #E9A9BF;
-}
-
-/* Headings */
-h1, h2, h3 {
-  color: #F8E8EF;
-}
-
-/* Soft text */
-small, .muted {
-  color: #B99BA8;
-}
-
-/* Dividers */
-hr {
-  border-color: #50303E !important;
-}
-
-/* Footer */
-footer {
-  color: #A98B99;
-}
-
-/* Smooth transitions */
-button, .card, .item {
-  transition: background 0.2s ease;
-}</style>
+.tag{display:inline-block;background:#512638;padding:5px 9px;border-radius:10px;font-size:12px}
+footer{text-align:center;font-size:12px;color:#b18b9b;padding:20px}
+hr{border:0;border-top:1px solid var(--line)}
+</style>
 </head>
 <body>
-
 <header>
-  <h1>🌷 My Little World 2027</h1>
+  <h1>🍷 My Little World 2027</h1>
   <p>A little life, a little progress, a lot of love.</p>
   <div class="date" id="today"></div>
 </header>
-
 <div class="container">
 
 <section id="home" class="page">
-  <h2>My Dashboard 🩷</h2>
+  <h2>My Dashboard ✨</h2>
   <div class="cards">
     <div class="card"><small>Monthly Income</small><div class="amount" id="income">$0</div></div>
     <div class="card"><small>Monthly Expenses</small><div class="amount" id="expenses">$0</div></div>
@@ -259,7 +102,10 @@ button, .card, .item {
       <label>Amount ($ CAD)</label>
       <input id="txAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
       <label>Type</label>
-      <select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select>
+      <select id="txType">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
       <label>Category</label>
       <select id="txCategory">
         <option>Food</option><option>Housing</option><option>Bills</option>
@@ -406,7 +252,9 @@ button, .card, .item {
       <label>Author</label>
       <input id="bookAuthor" placeholder="Author">
       <label>Status</label>
-      <select id="bookStatus"><option>Want to Read</option><option>Reading</option><option>Finished</option></select>
+      <select id="bookStatus">
+        <option>Want to Read</option><option>Reading</option><option>Finished</option>
+      </select>
       <label>My Notes</label>
       <textarea id="bookNotes"></textarea>
       <button>＋ Add Book</button>
@@ -430,7 +278,7 @@ button, .card, .item {
 </section>
 
 <section id="goals" class="page hidden">
-  <h2>My 2027 Goals 🌷</h2>
+  <h2>My 2027 Goals ✨</h2>
   <div class="card">
     <form id="goalForm">
       <label>My Goal</label>
@@ -451,17 +299,17 @@ button, .card, .item {
     <p>Your information is saved in this browser on this device.</p>
     <button class="secondary" onclick="exportData()">Download My Backup</button>
     <p class="muted">Save a backup regularly, especially before clearing your browser data or changing devices.</p>
-    <hr style="border:0;border-top:1px solid var(--line)">
+    <hr>
     <h3>Restore Backup</h3>
     <input type="file" id="restoreFile" accept=".json">
     <button class="secondary" onclick="restoreData()">Restore My Data</button>
     <p class="muted">Restoring a backup replaces your current app data.</p>
-    <hr style="border:0;border-top:1px solid var(--line)">
+    <hr>
     <button class="delete" onclick="clearData()">Reset All App Data</button>
   </div>
 </section>
 
-<footer>Made with love 🌷 My Little World 2027</footer>
+<footer>Made with love 🍷 My Little World 2027</footer>
 </div>
 
 <nav class="nav">
