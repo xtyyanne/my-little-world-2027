@@ -89,7 +89,130 @@ form{margin-top:12px}
 .center{text-align:center}
 .tag{display:inline-block;background:var(--pale);padding:5px 9px;border-radius:10px;font-size:12px}
 footer{text-align:center;font-size:12px;color:#a68b99;padding:20px}
-</style>
+ /* DARK BURGUNDY THEME 🍷 */
+
+:root {
+  --pink: #9F425C;
+  --pale: #3D202D;
+  --dark: #F5E6EC;
+  --bg: #1B1016;
+  --white: #291721;
+  --green: #91C6A0;
+  --red: #E58B9C;
+  --line: #50303E;
+}
+
+/* Main background */
+body {
+  background: var(--bg);
+  color: var(--dark);
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #4A1E30, #28131F);
+  color: #FFF0F5;
+}
+
+/* Dashboard cards */
+.card {
+  background: #291721;
+  border: 1px solid #50303E;
+  box-shadow: 0 4px 15px #00000025;
+}
+
+/* Lists and entries */
+.item {
+  background: #291721;
+  border: 1px solid #50303E;
+}
+
+/* Buttons */
+button {
+  background: #87364F;
+  color: #FFF0F5;
+}
+
+button:hover {
+  background: #A64B66;
+}
+
+button.secondary {
+  background: #482536;
+  color: #F5DCE5;
+}
+
+button.delete {
+  background: #3B1D29;
+  color: #E58B9C;
+}
+
+/* Inputs and forms */
+input, select, textarea {
+  background: #21131B;
+  color: #F5E6EC;
+  border: 1px solid #583546;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #A98B99;
+}
+
+/* Bottom navigation */
+.nav {
+  background: #24141D;
+  box-shadow: 0 -4px 20px #00000040;
+}
+
+.nav button {
+  color: #B99BA8;
+}
+
+.nav button.active {
+  background: #51283A;
+  color: #E9A9BF;
+}
+
+/* Progress bars */
+.progress {
+  background: #432735;
+}
+
+.progress div {
+  background: linear-gradient(90deg, #87364F, #D18AA3);
+}
+
+/* Tags */
+.tag {
+  background: #482536;
+  color: #E9A9BF;
+}
+
+/* Headings */
+h1, h2, h3 {
+  color: #F8E8EF;
+}
+
+/* Soft text */
+small, .muted {
+  color: #B99BA8;
+}
+
+/* Dividers */
+hr {
+  border-color: #50303E !important;
+}
+
+/* Footer */
+footer {
+  color: #A98B99;
+}
+
+/* Smooth transitions */
+button, .card, .item {
+  transition: background 0.2s ease;
+}</style>
 </head>
 <body>
 
