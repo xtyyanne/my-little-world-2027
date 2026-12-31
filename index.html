@@ -3,65 +3,68 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Little World 2027 🌷</title>
 <style>
 :root{
- --bg:#f7f0ec;--card:#fffaf7;--pink:#e8c5ce;--rose:#b86b82;
- --burgundy:#572b3d;--dark:#321c28;--text:#49343d;--muted:#987d87;
- --border:#ead9df;--green:#75967c;--gold:#c49b65;--shadow:0 5px 20px #572b3d0c;
+--bg:#f6efec;--card:#fffaf7;--burgundy:#572b3d;--rose:#b86b82;
+--pink:#e9c8d2;--dark:#321c28;--text:#49343d;--muted:#987d87;
+--border:#ead9df;--green:#78957e;--gold:#c5a16d;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 h1,h2,h3,.brand{font-family:Georgia,serif;font-weight:normal}
 h1{font-size:30px;margin:8px 0}
-h2{font-size:23px;margin:8px 0 16px}
-h3{font-size:18px;margin:5px 0 12px}
+h2{font-size:23px;margin:8px 0 15px}
+h3{font-size:18px;margin:6px 0 12px}
 p{line-height:1.5}
 small,.muted{color:var(--muted)}
-button{border:0;border-radius:12px;padding:11px 15px;background:var(--burgundy);color:white;cursor:pointer;font-size:13px}
-button:hover{opacity:.88}
-button.secondary{background:var(--pink);color:var(--burgundy)}
-button.light{background:#f4e8ec;color:var(--burgundy)}
-button.danger{background:#a54e5b}
-input,textarea,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:#fffdfb;color:var(--text);font:14px Arial;margin:5px 0 12px}
-textarea{min-height:85px;resize:vertical}
-label{font-size:12px;color:var(--muted);display:block}
-header{background:var(--burgundy);color:#fff5f6;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:72px;background:var(--burgundy);color:#fff5f6;padding:12px 22px;display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:20}
 .brand{font-size:24px}
 header small{color:#eacbd5}
-.layout{display:flex;min-height:calc(100vh - 75px)}
-nav{width:220px;background:#fff9f6;padding:18px 12px;border-right:1px solid var(--border);flex-shrink:0}
-nav button{display:block;width:100%;text-align:left;margin:4px 0;background:transparent;color:var(--text);padding:12px}
-nav button.active,nav button:hover{background:#f1dfe5;color:var(--burgundy)}
-main{padding:25px;width:100%;max-width:1200px;margin:auto}
+.menuBtn{background:#75445a;color:white;font-size:22px;padding:8px 13px}
+button{border:0;border-radius:11px;padding:11px 15px;background:var(--burgundy);color:white;cursor:pointer;font-size:13px}
+button:hover{opacity:.88}
+button.secondary{background:var(--pink);color:var(--burgundy)}
+button.light{background:#f2e4e9;color:var(--burgundy)}
+button.danger{background:#a54e5b}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:#fffdfb;color:var(--text);font:14px Arial;margin:5px 0 12px}
+textarea{min-height:90px;resize:vertical}
+label{font-size:12px;color:var(--muted);display:block}
+.app{display:flex;min-height:calc(100vh - 72px)}
+.sidebar{width:250px;background:#fff9f6;border-right:1px solid var(--border);padding:16px 12px;overflow-y:auto;flex-shrink:0;transition:width .25s,padding .25s}
+.sidebar.hidden{width:0;padding:0;overflow:hidden;border:0}
+.sidebar button{display:block;width:100%;text-align:left;margin:4px 0;background:transparent;color:var(--text);padding:12px}
+.sidebar button.active,.sidebar button:hover{background:#f1dfe5;color:var(--burgundy)}
+main{padding:25px;width:100%;max-width:1250px;margin:auto}
 .page{display:none}.page.active{display:block}
-.hero{background:linear-gradient(135deg,#572b3d,#895268);color:white;border-radius:20px;padding:25px;margin-bottom:20px}
+.hero{background:linear-gradient(135deg,#572b3d,#895268);color:white;border-radius:21px;padding:27px;margin-bottom:20px}
 .hero p{color:#f3dfe7}
+.hero h1{font-size:32px}
+.quote{font-family:Georgia,serif;font-size:20px;color:var(--burgundy);line-height:1.5}
+.hero .quote{color:#f5dce6}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:20px}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:var(--card);padding:19px;border-radius:17px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:15px}
-.stat{font-size:25px;color:var(--burgundy);margin:8px 0}
+.card{background:var(--card);padding:20px;border-radius:18px;border:1px solid var(--border);box-shadow:0 5px 20px #572b3d0c;margin-bottom:16px}
+.stat{font-size:26px;color:var(--burgundy);margin:8px 0}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .formgrid button{align-self:end;margin-bottom:12px}
 .progress{height:9px;background:#f0e2e6;border-radius:20px;overflow:hidden;margin:10px 0}
 .progress div{height:100%;background:var(--rose);border-radius:20px}
-.item{padding:12px 0;border-bottom:1px solid var(--border)}
+.item{padding:13px 0;border-bottom:1px solid var(--border)}
 .item:last-child{border:0}
 .item strong{color:var(--burgundy)}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .checkrow{display:flex;align-items:center;gap:8px;padding:8px 0}
 .checkrow input{width:auto;margin:0}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}
-th{color:var(--muted)}
-.quote{font-family:Georgia,serif;font-size:20px;color:var(--burgundy);line-height:1.5}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+.overlay{display:none}
 @media(max-width:750px){
- header{padding:15px}.brand{font-size:20px}
- .layout{display:block}
- nav{width:100%;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--border)}
- nav button{width:auto;white-space:nowrap;margin:0 3px;padding:10px}
+ header{padding:10px 14px}.brand{font-size:20px}
+ .app{display:block}
+ .sidebar{position:fixed;z-index:30;top:72px;bottom:0;left:0;width:260px;box-shadow:8px 0 25px #321c2820}
+ .sidebar.hidden{width:0}
+ .overlay.show{display:block;position:fixed;inset:72px 0 0;background:#321c2860;z-index:25}
  main{padding:15px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .grid.two{grid-template-columns:1fr}
@@ -73,215 +76,152 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 </head>
 <body>
 <header>
- <div><div class="brand">My Little World <span style="color:#e8c5ce">2027 🌷</span></div><small>My Prime Era · A life I love</small></div>
- <button class="secondary" onclick="showPage('settings')">⚙️</button>
+<button class="menuBtn" onclick="toggleMenu()" aria-label="Open or close menu">☰</button>
+<div><div class="brand">My Little World <span style="color:#e8c5ce">2027 🌷</span></div><small>My Prime Era · A life I love</small></div>
 </header>
 
-<div class="layout">
-<nav id="nav">
- <button class="active" onclick="showPage('dashboard')">🏡 Home</button>
- <button onclick="showPage('gratitude')">🌷 Daily Gratitude</button>
- <button onclick="showPage('habits')">🌸 Habits</button>
- <button onclick="showPage('money')">💰 Money</button>
- <button onclick="showPage('budget')">🧾 Budget</button>
- <button onclick="showPage('debts')">💳 Debt Journey</button>
- <button onclick="showPage('savings')">🐷 Savings</button>
- <button onclick="showPage('wishlist')">🎀 Wishlist</button>
- <button onclick="showPage('calendar')">📅 Calendar</button>
- <button onclick="showPage('prime')">✨ Prime Era</button>
- <button onclick="showPage('goals')">🎯 Goals</button>
- <button onclick="showPage('journal')">📖 Journal</button>
- <button onclick="showPage('books')">📚 Reading</button>
- <button onclick="showPage('settings')">⚙️ Settings</button>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="app">
+<nav class="sidebar" id="sidebar">
+<button class="active" onclick="showPage('dashboard',this)">🏡 Dashboard</button>
+<button onclick="showPage('money',this)">💰 Money Tracker</button>
+<button onclick="showPage('budget',this)">🧾 Monthly Budget</button>
+<button onclick="showPage('debts',this)">💳 Debt Payoff Journey</button>
+<button onclick="showPage('savings',this)">🐷 Savings & Dreams</button>
+<button onclick="showPage('prime',this)">✨ My Prime Era</button>
+<button onclick="showPage('gratitude',this)">🌷 Daily Gratitude</button>
+<button onclick="showPage('habits',this)">🌸 Habit Tracker</button>
+<button onclick="showPage('wishlist',this)">🎀 Wishlist & Dreams</button>
+<button onclick="showPage('calendar',this)">📅 Calendar</button>
+<button onclick="showPage('journal',this)">📖 Daily Journal</button>
+<button onclick="showPage('books',this)">📚 Reading Corner</button>
+<button onclick="showPage('goals',this)">🎯 2027 Goals</button>
+<button onclick="showPage('settings',this)">⚙️ Settings & Backup</button>
 </nav>
 
 <main>
 <section class="page active" id="dashboard">
- <div class="hero">
-  <small>YOUR 2027 ERA</small>
-  <h1>Welcome to your little world 🌷</h1>
-  <p>A gentle reminder: you can be a loving mom and still make time for yourself.</p>
-  <div class="quote">“Small steps every day create a life you love.”</div>
- </div>
- <div class="grid">
-  <div class="card"><small>Income this month</small><div class="stat" id="dashIncome">$0</div></div>
-  <div class="card"><small>Expenses this month</small><div class="stat" id="dashExpense">$0</div></div>
-  <div class="card"><small>Savings so far</small><div class="stat" id="dashSavings">$0</div></div>
- </div>
- <div class="card">
-  <h2>Today's Focus ☀️</h2>
-  <label>My main focus today</label><input id="focus" placeholder="What matters most today?">
-  <label>My top 3 priorities</label>
-  <input id="priority1" placeholder="Priority 1"><input id="priority2" placeholder="Priority 2"><input id="priority3" placeholder="Priority 3">
-  <button onclick="saveDaily()">Save today's focus</button>
- </div>
- <div class="card"><h2>My little reminder 💗</h2><p class="quote">I don't need to have everything figured out. I just need to keep showing up for myself.</p></div>
- <div class="card"><h2>Quick links</h2><div class="actions">
-  <button onclick="showPage('gratitude')">Write gratitude</button>
-  <button onclick="showPage('money')">Add transaction</button>
-  <button onclick="showPage('habits')">Track habits</button>
-  <button onclick="showPage('savings')">Add savings</button>
- </div></div>
-</section>
-
-<section class="page" id="gratitude">
- <h1>Daily Gratitude 🌷</h1><p class="muted">Even on difficult days, there are little things worth appreciating.</p>
- <div class="card">
-  <label>Date</label><input type="date" id="gratDate">
-  <label>Today, I am grateful for…</label>
-  <input id="grat1" placeholder="1. One thing I'm grateful for">
-  <input id="grat2" placeholder="2. Another thing I'm grateful for">
-  <input id="grat3" placeholder="3. Something that made me smile">
-  <label>Daily prayer (optional)</label><textarea id="gratPrayer" placeholder="Dear God…"></textarea>
-  <button onclick="saveGratitude()">Save my gratitude</button>
- </div>
- <div class="card"><h2>My gratitude journal</h2><div id="gratList"></div></div>
-</section>
-
-<section class="page" id="habits">
- <h1>My Habit Tracker 🌸</h1><p>Build a life you love, one small habit at a time.</p>
- <div class="card"><h2>Add a habit</h2>
-  <input id="habitName" placeholder="e.g. Read 10 minutes, walk, skincare">
-  <button onclick="addHabit()">Add habit</button>
- </div>
- <div class="card"><h2>This week's progress</h2><div id="habitProgress"></div><div id="habitList"></div></div>
+<div class="hero">
+<small>YOUR 2027 ERA</small>
+<h1>Welcome to your little world 🌷</h1>
+<p>A gentle reminder that you can care for everyone and still make time for yourself.</p>
+<div class="quote">“Small steps every day create a life you love.”</div>
+</div>
+<div class="grid">
+<div class="card"><small>Income this month</small><div class="stat" id="dashIncome">$0</div></div>
+<div class="card"><small>Expenses this month</small><div class="stat" id="dashExpenses">$0</div></div>
+<div class="card"><small>Total savings</small><div class="stat" id="dashSavings">$0</div></div>
+</div>
+<div class="card">
+<h2>Today's Focus ☀️</h2>
+<label>My main focus</label><input id="focus" placeholder="What matters most today?">
+<label>My top 3 priorities</label>
+<input id="priority1" placeholder="Priority 1"><input id="priority2" placeholder="Priority 2"><input id="priority3" placeholder="Priority 3">
+<button onclick="saveDaily()">Save today's focus</button>
+</div>
+<div class="card"><h2>Today's reminder 💗</h2><p class="quote">I don't need to have everything figured out. I just need to keep showing up for myself.</p></div>
+<div class="card"><h2>Quick access</h2><div class="actions">
+<button onclick="showPage('gratitude')">Write gratitude</button><button onclick="showPage('money')">Add transaction</button><button onclick="showPage('habits')">Track habits</button><button onclick="showPage('savings')">Add savings</button>
+</div></div>
 </section>
 
 <section class="page" id="money">
- <h1>Money Tracker 💰</h1>
- <div class="grid">
-  <div class="card"><small>Income this month</small><div class="stat" id="income">$0</div></div>
-  <div class="card"><small>Expenses this month</small><div class="stat" id="expenses">$0</div></div>
-  <div class="card"><small>Money left</small><div class="stat" id="balance">$0</div></div>
- </div>
- <div class="card"><h2>Add transaction</h2>
-  <div class="formgrid">
-   <div><label>Date</label><input type="date" id="txDate"></div>
-   <div><label>Type</label><select id="txType"><option>Income</option><option>Expense</option></select></div>
-   <div><label>Category</label><input id="txCategory" placeholder="Groceries, salary, bills…"></div>
-   <div><label>Amount ($)</label><input type="number" id="txAmount" min="0" step=".01"></div>
-   <div><label>Note</label><input id="txNote" placeholder="Optional"></div>
-   <button onclick="addTransaction()">Save transaction</button>
-  </div>
- </div>
- <div class="card"><h2>Transactions</h2><div id="txList"></div></div>
+<h1>Money Tracker 💰</h1>
+<div class="grid">
+<div class="card"><small>Income this month</small><div class="stat" id="income">$0</div></div>
+<div class="card"><small>Expenses this month</small><div class="stat" id="expenses">$0</div></div>
+<div class="card"><small>Money left</small><div class="stat" id="balance">$0</div></div>
+</div>
+<div class="card"><h2>Add transaction</h2>
+<div class="formgrid">
+<div><label>Date</label><input type="date" id="txDate"></div>
+<div><label>Type</label><select id="txType"><option>Income</option><option>Expense</option></select></div>
+<div><label>Category</label><input id="txCategory" placeholder="Salary, groceries, bills…"></div>
+<div><label>Amount ($)</label><input type="number" id="txAmount" min="0" step=".01"></div>
+<div><label>Note</label><input id="txNote" placeholder="Optional"></div>
+<button onclick="addTransaction()">Save transaction</button>
+</div></div>
+<div class="card"><h2>Transactions</h2><div id="txList"></div></div>
 </section>
 
 <section class="page" id="budget">
- <h1>Monthly Budget 🧾</h1>
- <div class="card"><h2>Add budget category</h2>
-  <label>Category</label><input id="budgetName" placeholder="Groceries">
-  <label>Monthly limit ($)</label><input id="budgetLimit" type="number" min="0">
-  <button onclick="addBudget()">Add budget</button>
- </div>
- <div class="card"><h2>My budget overview</h2><div id="budgetList"></div></div>
+<h1>Monthly Budget 🧾</h1>
+<div class="card"><h2>Add budget category</h2><label>Category</label><input id="budgetName" placeholder="Groceries"><label>Monthly limit ($)</label><input id="budgetLimit" type="number" min="0"><button onclick="addBudget()">Add budget</button></div>
+<div class="card"><h2>Budget overview</h2><div id="budgetList"></div></div>
 </section>
 
 <section class="page" id="debts">
- <h1>Debt Payoff Journey 💳</h1><p>Every payment is a step toward financial freedom.</p>
- <div class="card"><h2>Add debt</h2>
-  <label>Debt name</label><input id="debtName" placeholder="Credit card, car loan…">
-  <label>Starting balance ($)</label><input id="debtStart" type="number" min="0">
-  <label>Current balance ($)</label><input id="debtCurrent" type="number" min="0">
-  <button onclick="addDebt()">Add debt</button>
- </div>
- <div class="card"><h2>My debts</h2><div class="stat" id="debtTotal">$0</div><div id="debtList"></div></div>
+<h1>Debt Payoff Journey 💳</h1><p>Every payment is a step toward financial freedom.</p>
+<div class="card"><h2>Add debt</h2><label>Debt name</label><input id="debtName" placeholder="Credit card, car loan…"><label>Starting balance ($)</label><input id="debtStart" type="number" min="0"><label>Current balance ($)</label><input id="debtCurrent" type="number" min="0"><button onclick="addDebt()">Add debt</button></div>
+<div class="card"><h2>My debts</h2><div class="stat" id="debtTotal">$0</div><div id="debtList"></div></div>
 </section>
 
 <section class="page" id="savings">
- <h1>My Savings & Dreams 🐷</h1><p>Little by little, my dreams are getting closer.</p>
- <div class="card"><h2>Create a savings goal</h2>
-  <label>Goal name</label><input id="saveName" placeholder="Emergency fund, travel, dream home…">
-  <label>Target amount ($)</label><input id="saveTarget" type="number" min="0">
-  <label>Already saved ($)</label><input id="saveCurrent" type="number" min="0" value="0">
-  <button onclick="addSavings()">Create goal</button>
- </div>
- <div class="card"><h2>My savings goals</h2><div class="stat" id="savingsTotal">$0</div><div id="savingsList"></div></div>
-</section>
-
-<section class="page" id="wishlist">
- <h1>Wishlist & Dreams 🎀</h1><p>Dream freely. Plan wisely. Save intentionally.</p>
- <div class="card"><h2>Add to my wishlist</h2>
-  <label>Item or dream</label><input id="wishName" placeholder="Something I want">
-  <label>Price ($)</label><input id="wishPrice" type="number" min="0">
-  <label>Priority</label><select id="wishPriority"><option>Someday</option><option>Low</option><option>Medium</option><option>High</option></select>
-  <label>Saved so far ($)</label><input id="wishSaved" type="number" min="0" value="0">
-  <button onclick="addWish()">Add dream</button>
- </div>
- <div class="card"><h2>My wishlist</h2><div id="wishList"></div></div>
-</section>
-
-<section class="page" id="calendar">
- <h1>Calendar & Important Dates 📅</h1>
- <div class="card"><h2>Add an important date</h2>
-  <label>Event</label><input id="eventName" placeholder="Birthday, bill, appointment…">
-  <label>Date</label><input id="eventDate" type="date">
-  <label>Type</label><select id="eventType"><option>Personal</option><option>Birthday</option><option>Bill</option><option>Appointment</option><option>Deadline</option><option>Family</option></select>
-  <button onclick="addEvent()">Save date</button>
- </div>
- <div class="card"><h2>Upcoming dates</h2><div id="eventList"></div></div>
+<h1>Savings & Dreams 🐷</h1><p>Little by little, my dreams are getting closer.</p>
+<div class="card"><h2>Create a savings goal</h2><label>Goal name</label><input id="saveName" placeholder="Emergency fund, travel…"><label>Target amount ($)</label><input id="saveTarget" type="number" min="0"><label>Already saved ($)</label><input id="saveCurrent" type="number" min="0" value="0"><button onclick="addSavings()">Create goal</button></div>
+<div class="card"><h2>My savings goals</h2><div class="stat" id="savingsTotal">$0</div><div id="savingsList"></div></div>
 </section>
 
 <section class="page" id="prime">
- <h1>My Prime Era ✨</h1><p>Becoming the woman I want to be, with grace and intention.</p>
- <div class="card">
-  <h2>My 2027 vision</h2>
-  <label>What do I want my life to feel like?</label><textarea id="vision" placeholder="My dream life…"></textarea>
-  <label>The woman I am becoming</label><textarea id="woman" placeholder="I want to become a woman who…"></textarea>
-  <label>My biggest priorities this year</label><textarea id="primeGoals" placeholder="Health, growth, finances, family, joy…"></textarea>
-  <label>My achievements</label><textarea id="achievements" placeholder="Celebrate every win, big or small…"></textarea>
-  <label>My monthly reset & reflection</label><textarea id="monthlyReset" placeholder="What went well? What do I want to improve?"></textarea>
-  <label>Letter to my future self</label><textarea id="futureLetter" placeholder="Dear future me…"></textarea>
-  <button onclick="savePrime()">Save my vision</button>
- </div>
+<h1>My Prime Era ✨</h1><p>Becoming the woman I want to be, with grace and intention.</p>
+<div class="card">
+<h2>My 2027 vision</h2>
+<label>What do I want my life to feel like?</label><textarea id="vision" placeholder="My dream life…"></textarea>
+<label>The woman I am becoming</label><textarea id="woman" placeholder="I want to become a woman who…"></textarea>
+<label>My biggest priorities this year</label><textarea id="primeGoals" placeholder="Health, growth, finances, family, joy…"></textarea>
+<label>My achievements</label><textarea id="achievements" placeholder="Celebrate every win…"></textarea>
+<label>My monthly reset & reflection</label><textarea id="monthlyReset" placeholder="What went well? What do I want to improve?"></textarea>
+<label>Letter to my future self</label><textarea id="futureLetter" placeholder="Dear future me…"></textarea>
+<button onclick="savePrime()">Save my vision</button>
+</div>
 </section>
 
-<section class="page" id="goals">
- <h1>My 2027 Goals 🎯</h1>
- <div class="card"><h2>Add a goal</h2>
-  <label>Goal</label><input id="goalName" placeholder="What do I want to accomplish?">
-  <label>Category</label><select id="goalCategory"><option>Personal Growth</option><option>Financial</option><option>Health</option><option>Family</option><option>Career</option><option>Home</option><option>Other</option></select>
-  <label>Target date</label><input id="goalDate" type="date">
-  <button onclick="addGoal()">Add goal</button>
- </div>
- <div class="card"><h2>My goals</h2><div id="goalList"></div></div>
+<section class="page" id="gratitude">
+<h1>Daily Gratitude 🌷</h1><p>Even on difficult days, there are little things worth appreciating.</p>
+<div class="card"><label>Date</label><input type="date" id="gratDate"><label>Today, I am grateful for…</label><input id="grat1" placeholder="1. One thing I'm grateful for"><input id="grat2" placeholder="2. Another thing I'm grateful for"><input id="grat3" placeholder="3. Something that made me smile"><label>Daily prayer (optional)</label><textarea id="gratPrayer" placeholder="Dear God…"></textarea><button onclick="saveGratitude()">Save my gratitude</button></div>
+<div class="card"><h2>My gratitude journal</h2><div id="gratList"></div></div>
+</section>
+
+<section class="page" id="habits">
+<h1>My Habit Tracker 🌸</h1><p>Build a life you love, one small habit at a time.</p>
+<div class="card"><h2>Add a habit</h2><input id="habitName" placeholder="Read 10 minutes, walk, skincare…"><button onclick="addHabit()">Add habit</button></div>
+<div class="card"><h2>This week's progress</h2><div id="habitProgress"></div><div id="habitList"></div></div>
+</section>
+
+<section class="page" id="wishlist">
+<h1>Wishlist & Dreams 🎀</h1><p>Dream freely. Plan wisely. Save intentionally.</p>
+<div class="card"><h2>Add to my wishlist</h2><label>Item or dream</label><input id="wishName" placeholder="Something I want"><label>Price ($)</label><input id="wishPrice" type="number" min="0"><label>Priority</label><select id="wishPriority"><option>Someday</option><option>Low</option><option>Medium</option><option>High</option></select><label>Saved so far ($)</label><input id="wishSaved" type="number" min="0" value="0"><button onclick="addWish()">Add dream</button></div>
+<div class="card"><h2>My wishlist</h2><div id="wishList"></div></div>
+</section>
+
+<section class="page" id="calendar">
+<h1>Calendar & Important Dates 📅</h1>
+<div class="card"><h2>Add an important date</h2><label>Event</label><input id="eventName" placeholder="Birthday, bill, appointment…"><label>Date</label><input id="eventDate" type="date"><label>Type</label><select id="eventType"><option>Personal</option><option>Birthday</option><option>Bill</option><option>Appointment</option><option>Deadline</option><option>Family</option></select><button onclick="addEvent()">Save date</button></div>
+<div class="card"><h2>Upcoming dates</h2><div id="eventList"></div></div>
 </section>
 
 <section class="page" id="journal">
- <h1>My Personal Journal 📖</h1>
- <div class="card"><label>Date</label><input id="journalDate" type="date">
-  <label>Title</label><input id="journalTitle" placeholder="A little note to myself">
-  <label>My thoughts</label><textarea id="journalText" style="min-height:180px" placeholder="Today I feel…"></textarea>
-  <button onclick="saveJournal()">Save journal</button>
- </div>
- <div class="card"><h2>Past entries</h2><div id="journalList"></div></div>
+<h1>My Personal Journal 📖</h1>
+<div class="card"><label>Date</label><input type="date" id="journalDate"><label>Title</label><input id="journalTitle" placeholder="A little note to myself"><label>My thoughts</label><textarea id="journalText" style="min-height:180px" placeholder="Today I feel…"></textarea><button onclick="saveJournal()">Save journal</button></div>
+<div class="card"><h2>Past entries</h2><div id="journalList"></div></div>
 </section>
 
 <section class="page" id="books">
- <h1>My Reading Corner 📚</h1><p>Every book is a little investment in myself.</p>
- <div class="card"><h2>Add a book</h2>
-  <label>Book title</label><input id="bookName" placeholder="Book title">
-  <label>Author</label><input id="bookAuthor" placeholder="Author">
-  <label>Progress (%)</label><input id="bookProgress" type="number" min="0" max="100" value="0">
-  <label>Status</label><select id="bookStatus"><option>Want to read</option><option>Reading</option><option>Finished</option></select>
-  <button onclick="addBook()">Add book</button>
- </div>
- <div class="card"><h2>My books</h2><div id="bookList"></div></div>
+<h1>My Reading Corner 📚</h1><p>Every book is a little investment in myself.</p>
+<div class="card"><h2>Add a book</h2><label>Book title</label><input id="bookName" placeholder="Book title"><label>Author</label><input id="bookAuthor" placeholder="Author"><label>Progress (%)</label><input id="bookProgress" type="number" min="0" max="100" value="0"><label>Status</label><select id="bookStatus"><option>Want to read</option><option>Reading</option><option>Finished</option></select><button onclick="addBook()">Add book</button></div>
+<div class="card"><h2>My books</h2><div id="bookList"></div></div>
+</section>
+
+<section class="page" id="goals">
+<h1>My 2027 Goals 🎯</h1>
+<div class="card"><h2>Add a goal</h2><label>Goal</label><input id="goalName" placeholder="What do I want to accomplish?"><label>Category</label><select id="goalCategory"><option>Personal Growth</option><option>Financial</option><option>Health</option><option>Family</option><option>Career</option><option>Home</option><option>Other</option></select><label>Target date</label><input id="goalDate" type="date"><button onclick="addGoal()">Add goal</button></div>
+<div class="card"><h2>My goals</h2><div id="goalList"></div></div>
 </section>
 
 <section class="page" id="settings">
- <h1>Settings & Backup ⚙️</h1>
- <div class="card"><h2>Protect your little world</h2>
-  <p>Download a backup of your data before replacing your code or changing devices.</p>
-  <button onclick="backup()">Download backup</button>
-  <label style="margin-top:20px">Restore from backup file</label>
-  <input type="file" id="restoreFile" accept=".json">
-  <button onclick="restore()">Restore backup</button>
- </div>
- <div class="card"><h2>About your data</h2>
-  <p>Your planner saves data in this browser using local storage. It does not automatically sync between devices.</p>
-  <p><strong>Important:</strong> Clearing browser data or switching devices may remove or hide your entries. Keep backups.</p>
- </div>
+<h1>Settings & Backup ⚙️</h1>
+<div class="card"><h2>Protect your little world</h2><p>Download a backup before replacing code or changing devices.</p><button onclick="backup()">Download backup</button><label style="margin-top:20px">Restore from backup</label><input type="file" id="restoreFile" accept=".json"><button onclick="restore()">Restore backup</button></div>
+<div class="card"><h2>About your data</h2><p>Your planner saves data in this browser using local storage. It does not automatically sync between devices.</p><p>Clearing browser data or switching devices may remove or hide entries. Keep backups.</p></div>
 </section>
 <footer>Made with love 🌷 · My Little World 2027</footer>
 </main>
@@ -293,90 +233,69 @@ const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 const money=n=>"$"+Number(n||0).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
 const uid=()=>Date.now()+Math.random().toString(16).slice(2);
 let data={transactions:[],budgets:[],debts:[],savings:[],tasks:[],habits:[],faith:[],journals:[],books:[],family:[],goals:[],gratitude:[],wishlist:[],events:[],daily:{},prime:{}};
-try{let old=JSON.parse(localStorage.getItem(KEY)||"{}");data={...data,...old};}catch(e){}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
 function el(id){return document.getElementById(id)}
 function val(id){return el(id).value.trim()}
 function num(id){return Math.max(0,Number(el(id).value)||0)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showPage(id){
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toggleMenu(){el("sidebar").classList.toggle("hidden");el("overlay").classList.toggle("show")}
+function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  el(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- let btn=[...document.querySelectorAll("nav button")].find(b=>b.getAttribute("onclick")===`showPage('${id}')`);
+ document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
  if(btn)btn.classList.add("active");
+ else{let b=[...document.querySelectorAll(".sidebar button")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));if(b)b.classList.add("active")}
+ if(window.innerWidth<=750){el("sidebar").classList.add("hidden");el("overlay").classList.remove("show")}
  render();
 }
-function removeItem(arr,id){if(confirm("Delete this item?")){data[arr]=data[arr].filter(x=>x.id!==id);save();}}
+function removeItem(arr,id){if(confirm("Delete this item?")){data[arr]=data[arr].filter(x=>x.id!==id);save()}}
 function monthTx(){return data.transactions.filter(t=>(t.date||"").slice(0,7)===today().slice(0,7))}
-function sums(){
- let tx=monthTx(),income=tx.filter(t=>t.type==="Income").reduce((a,t)=>a+t.amount,0),expenses=tx.filter(t=>t.type==="Expense").reduce((a,t)=>a+t.amount,0);
- return {income,expenses,balance:income-expenses};
-}
-function addTransaction(){
- let amount=num("txAmount");if(!amount||!val("txCategory"))return alert("Enter an amount and category.");
- data.transactions.unshift({id:uid(),date:el("txDate").value||today(),type:el("txType").value,category:val("txCategory"),amount,note:val("txNote")});
- el("txAmount").value="";el("txCategory").value="";el("txNote").value="";save();
-}
-function addBudget(){if(!val("budgetName"))return alert("Enter a category.");data.budgets.push({id:uid(),name:val("budgetName"),limit:num("budgetLimit")});save();}
-function addDebt(){if(!val("debtName"))return alert("Enter a debt name.");data.debts.push({id:uid(),name:val("debtName"),start:num("debtStart"),current:num("debtCurrent")});save();}
-function addSavings(){if(!val("saveName"))return alert("Enter a savings goal.");data.savings.push({id:uid(),name:val("saveName"),target:num("saveTarget"),current:num("saveCurrent")});save();}
-function addWish(){if(!val("wishName"))return alert("Enter your dream.");data.wishlist.push({id:uid(),name:val("wishName"),price:num("wishPrice"),priority:el("wishPriority").value,saved:num("wishSaved")});save();}
-function addEvent(){if(!val("eventName")||!el("eventDate").value)return alert("Enter an event and date.");data.events.push({id:uid(),name:val("eventName"),date:el("eventDate").value,type:el("eventType").value});save();}
-function addGoal(){if(!val("goalName"))return alert("Enter a goal.");data.goals.push({id:uid(),name:val("goalName"),category:el("goalCategory").value,date:el("goalDate").value,done:false});save();}
-function addHabit(){if(!val("habitName"))return alert("Enter a habit.");data.habits.push({id:uid(),name:val("habitName"),logs:{}});el("habitName").value="";save();}
-function saveDaily(){data.daily[today()]={focus:val("focus"),p1:val("priority1"),p2:val("priority2"),p3:val("priority3")};save();alert("Today's focus saved 🌷");}
-function saveGratitude(){
- let date=el("gratDate").value||today();let entry={id:uid(),date,a:[val("grat1"),val("grat2"),val("grat3")],prayer:val("gratPrayer")};
- data.gratitude=data.gratitude.filter(x=>x.date!==date);data.gratitude.unshift(entry);save();alert("Gratitude saved 💗");
-}
-function savePrime(){data.prime={vision:val("vision"),woman:val("woman"),primeGoals:val("primeGoals"),achievements:val("achievements"),monthlyReset:val("monthlyReset"),futureLetter:val("futureLetter")};save();alert("Your Prime Era vision is saved ✨");}
-function saveJournal(){if(!val("journalText"))return alert("Write something first.");data.journals.unshift({id:uid(),date:el("journalDate").value||today(),title:val("journalTitle"),text:val("journalText")});el("journalText").value="";el("journalTitle").value="";save();}
-function addBook(){if(!val("bookName"))return alert("Enter a book title.");data.books.push({id:uid(),name:val("bookName"),author:val("bookAuthor"),progress:Math.min(100,num("bookProgress")),status:el("bookStatus").value});save();}
-function deposit(arr,id,field,label){
- let item=data[arr].find(x=>x.id===id);if(!item)return;
- let amount=Number(prompt("How much would you like to add ($)?"));
- if(!amount||amount<=0)return;
- item[field]=(Number(item[field])||0)+amount;save();
-}
-function toggleHabit(id,day){
- let h=data.habits.find(x=>x.id===id);if(!h)return;
- h.logs=h.logs||{};h.logs[day]=!h.logs[day];save();
-}
-function toggleGoal(id){let g=data.goals.find(x=>x.id===id);if(g){g.done=!g.done;save();}}
-function backup(){
- let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");
- a.href=URL.createObjectURL(blob);a.download="MyLittleWorld2027_Backup.json";a.click();URL.revokeObjectURL(a.href);
-}
-function restore(){
- let f=el("restoreFile").files[0];if(!f)return alert("Choose your backup file.");
- let r=new FileReader();r.onload=()=>{try{let incoming=JSON.parse(r.result);if(!confirm("Restore backup? This replaces the current planner data."))return;data={...data,...incoming};save();alert("Backup restored!");}catch(e){alert("This file doesn't look like a valid backup.");}};r.readAsText(f);
-}
+function sums(){let tx=monthTx(),income=tx.filter(t=>t.type==="Income").reduce((a,t)=>a+t.amount,0),expenses=tx.filter(t=>t.type==="Expense").reduce((a,t)=>a+t.amount,0);return{income,expenses,balance:income-expenses}}
+function addTransaction(){let amount=num("txAmount");if(!amount||!val("txCategory"))return alert("Enter an amount and category.");data.transactions.unshift({id:uid(),date:el("txDate").value||today(),type:el("txType").value,category:val("txCategory"),amount,note:val("txNote")});el("txAmount").value="";el("txCategory").value="";el("txNote").value="";save()}
+function addBudget(){if(!val("budgetName"))return alert("Enter a category.");data.budgets.push({id:uid(),name:val("budgetName"),limit:num("budgetLimit")});save()}
+function addDebt(){if(!val("debtName"))return alert("Enter a debt name.");data.debts.push({id:uid(),name:val("debtName"),start:num("debtStart"),current:num("debtCurrent")});save()}
+function addSavings(){if(!val("saveName"))return alert("Enter a savings goal.");data.savings.push({id:uid(),name:val("saveName"),target:num("saveTarget"),current:num("saveCurrent")});save()}
+function addWish(){if(!val("wishName"))return alert("Enter your dream.");data.wishlist.push({id:uid(),name:val("wishName"),price:num("wishPrice"),priority:el("wishPriority").value,saved:num("wishSaved")});save()}
+function addEvent(){if(!val("eventName")||!el("eventDate").value)return alert("Enter an event and date.");data.events.push({id:uid(),name:val("eventName"),date:el("eventDate").value,type:el("eventType").value});save()}
+function addGoal(){if(!val("goalName"))return alert("Enter a goal.");data.goals.push({id:uid(),name:val("goalName"),category:el("goalCategory").value,date:el("goalDate").value,done:false});save()}
+function addHabit(){if(!val("habitName"))return alert("Enter a habit.");data.habits.push({id:uid(),name:val("habitName"),logs:{}});el("habitName").value="";save()}
+function saveDaily(){data.daily[today()]={focus:val("focus"),p1:val("priority1"),p2:val("priority2"),p3:val("priority3")};save();alert("Today's focus saved 🌷")}
+function saveGratitude(){let date=el("gratDate").value||today();let entry={id:uid(),date,a:[val("grat1"),val("grat2"),val("grat3")],prayer:val("gratPrayer")};data.gratitude=data.gratitude.filter(x=>x.date!==date);data.gratitude.unshift(entry);save();alert("Gratitude saved 💗")}
+function savePrime(){data.prime={vision:val("vision"),woman:val("woman"),primeGoals:val("primeGoals"),achievements:val("achievements"),monthlyReset:val("monthlyReset"),futureLetter:val("futureLetter")};save();alert("Your Prime Era vision is saved ✨")}
+function saveJournal(){if(!val("journalText"))return alert("Write something first.");data.journals.unshift({id:uid(),date:el("journalDate").value||today(),title:val("journalTitle"),text:val("journalText")});el("journalText").value="";el("journalTitle").value="";save()}
+function addBook(){if(!val("bookName"))return alert("Enter a book title.");data.books.push({id:uid(),name:val("bookName"),author:val("bookAuthor"),progress:Math.min(100,num("bookProgress")),status:el("bookStatus").value});save()}
+function deposit(arr,id,field){let item=data[arr].find(x=>x.id===id);if(!item)return;let amount=Number(prompt("How much would you like to add ($)?"));if(!amount||amount<=0)return;item[field]=(Number(item[field])||0)+amount;save()}
+function toggleHabit(id,day){let h=data.habits.find(x=>x.id===id);if(!h)return;h.logs=h.logs||{};h.logs[day]=!h.logs[day];save()}
+function toggleGoal(id){let g=data.goals.find(x=>x.id===id);if(g){g.done=!g.done;save()}}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MyLittleWorld2027_Backup.json";a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=el("restoreFile").files[0];if(!f)return alert("Choose your backup file.");let r=new FileReader();r.onload=()=>{try{let incoming=JSON.parse(r.result);if(!confirm("Restore backup? This replaces current planner data."))return;data={...data,...incoming};save();alert("Backup restored!")}catch(e){alert("This file isn't a valid backup.")}};r.readAsText(f)}
 function render(){
  let s=sums();
- el("dashIncome").textContent=money(s.income);el("dashExpense").textContent=money(s.expenses);el("dashSavings").textContent=money(data.savings.reduce((a,x)=>a+(+x.current||0),0));
+ el("dashIncome").textContent=money(s.income);el("dashExpenses").textContent=money(s.expenses);el("dashSavings").textContent=money(data.savings.reduce((a,x)=>a+(+x.current||0),0));
  el("income").textContent=money(s.income);el("expenses").textContent=money(s.expenses);el("balance").textContent=money(s.balance);
  let d=data.daily[today()]||{};["focus","priority1","priority2","priority3"].forEach((id,i)=>{let v=[d.focus,d.p1,d.p2,d.p3][i];if(el(id)&&!el(id).value)el(id).value=v||""});
  el("gratDate").value=el("gratDate").value||today();el("txDate").value=el("txDate").value||today();el("journalDate").value=el("journalDate").value||today();
- el("gratList").innerHTML=data.gratitude.map(g=>`<div class="item"><strong>${esc(g.date)}</strong><p>${g.a.map((x,i)=>x?`${i+1}. ${esc(x)}`:"").filter(Boolean).join("<br>")}</p>${g.prayer?`<small>${esc(g.prayer)}</small>`:""}<div class="actions"><button class="light" onclick="removeItem('gratitude','${g.id}')">Delete</button></div></div>`).join("")||"<p>No gratitude entries yet.</p>";
+ el("gratList").innerHTML=data.gratitude.map(g=>`<div class="item"><strong>${esc(g.date)}</strong><p>${g.a.map((x,i)=>x?`${i+1}. ${esc(x)}`:"").filter(Boolean).join("<br>")}</p>${g.prayer?`<small>${esc(g.prayer)}</small>`:""}<button class="light" onclick="removeItem('gratitude','${g.id}')">Delete</button></div>`).join("")||"<p>No gratitude entries yet.</p>";
  el("txList").innerHTML=data.transactions.map(t=>`<div class="item"><strong>${esc(t.date)} · ${esc(t.category)}</strong><p>${t.type==="Income"?"+":"−"}${money(t.amount)} ${esc(t.note)}</p><button class="light" onclick="removeItem('transactions','${t.id}')">Delete</button></div>`).join("")||"<p>No transactions yet.</p>";
- el("budgetList").innerHTML=data.budgets.map(b=>{let spent=monthTx().filter(t=>t.type==="Expense"&&t.category.toLowerCase()===b.name.toLowerCase()).reduce((a,t)=>a+t.amount,0),pct=b.limit?Math.min(100,spent/b.limit*100):0;return `<div class="item"><strong>${esc(b.name)}</strong><p>${money(spent)} spent of ${money(b.limit)}</p><div class="progress"><div style="width:${pct}%"></div></div><small>${pct.toFixed(0)}% used</small><button class="light" onclick="removeItem('budgets','${b.id}')">Delete</button></div>`}).join("")||"<p>Add a budget to start.</p>";
+ el("budgetList").innerHTML=data.budgets.map(b=>{let spent=monthTx().filter(t=>t.type==="Expense"&&t.category.toLowerCase()===b.name.toLowerCase()).reduce((a,t)=>a+t.amount,0),pct=b.limit?Math.min(100,spent/b.limit*100):0;return `<div class="item"><strong>${esc(b.name)}</strong><p>${money(spent)} spent of ${money(b.limit)}</p><div class="progress"><div style="width:${pct}%"></div></div><small>${pct.toFixed(0)}% used</small><button class="light" onclick="removeItem('budgets','${b.id}')">Delete</button></div>`}).join("")||"<p>Add a budget category to start.</p>";
  el("debtTotal").textContent=money(data.debts.reduce((a,x)=>a+(+x.current||0),0));
- el("debtList").innerHTML=data.debts.map(d=>`<div class="item"><strong>${esc(d.name)}</strong><p>Current balance: ${money(d.current)} · Original: ${money(d.start)}</p><label>Update current balance</label><input type="number" id="debt_${d.id}" value="${d.current}"><button onclick="data.debts.find(x=>x.id==='${d.id}').current=Math.max(0,Number(el('debt_${d.id}').value)||0);save()">Update</button> <button class="light" onclick="removeItem('debts','${d.id}')">Delete</button></div>`).join("")||"<p>No debts added.</p>";
+ el("debtList").innerHTML=data.debts.map(d=>`<div class="item"><strong>${esc(d.name)}</strong><p>Current: ${money(d.current)} · Original: ${money(d.start)}</p><label>Update balance</label><input type="number" id="debt_${d.id}" value="${d.current}"><button onclick="data.debts.find(x=>x.id==='${d.id}').current=Math.max(0,Number(el('debt_${d.id}').value)||0);save()">Update</button> <button class="light" onclick="removeItem('debts','${d.id}')">Delete</button></div>`).join("")||"<p>No debts added.</p>";
  el("savingsTotal").textContent=money(data.savings.reduce((a,x)=>a+(+x.current||0),0));
  el("savingsList").innerHTML=data.savings.map(g=>{let p=g.target?Math.min(100,g.current/g.target*100):0;return `<div class="item"><strong>${esc(g.name)}</strong><p>${money(g.current)} of ${money(g.target)}</p><div class="progress"><div style="width:${p}%"></div></div><small>${p.toFixed(1)}% saved</small><div class="actions"><button onclick="deposit('savings','${g.id}','current')">+ Add Money</button><button class="light" onclick="removeItem('savings','${g.id}')">Delete</button></div></div>`}).join("")||"<p>Create your first savings goal.</p>";
- el("wishList").innerHTML=data.wishlist.map(w=>{let p=w.price?Math.min(100,w.saved/w.price*100):0;return `<div class="item"><strong>${esc(w.name)}</strong><small> · ${esc(w.priority)}</small><p>${money(w.saved)} saved of ${money(w.price)}</p><div class="progress"><div style="width:${p}%"></div></div><small>${p.toFixed(0)}% saved</small><div class="actions"><button onclick="deposit('wishlist','${w.id}','saved')">+ Add Money</button><button class="light" onclick="removeItem('wishlist','${w.id}')">Delete</button></div></div>`}).join("")||"<p>Your dreams will appear here.</p>";
+ el("wishList").innerHTML=data.wishlist.map(w=>{let p=w.price?Math.min(100,w.saved/w.price*100):0;return `<div class="item"><strong>${esc(w.name)}</strong> · ${esc(w.priority)}<p>${money(w.saved)} saved of ${money(w.price)}</p><div class="progress"><div style="width:${p}%"></div></div><small>${p.toFixed(0)}% saved</small><div class="actions"><button onclick="deposit('wishlist','${w.id}','saved')">+ Add Money</button><button class="light" onclick="removeItem('wishlist','${w.id}')">Delete</button></div></div>`}).join("")||"<p>Your dreams will appear here.</p>";
  el("eventList").innerHTML=[...data.events].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<div class="item"><strong>${esc(e.date)} · ${esc(e.name)}</strong><p>${esc(e.type)}</p><button class="light" onclick="removeItem('events','${e.id}')">Delete</button></div>`).join("")||"<p>No dates saved.</p>";
  el("goalList").innerHTML=data.goals.map(g=>`<div class="item"><label class="checkrow"><input type="checkbox" ${g.done?"checked":""} onchange="toggleGoal('${g.id}')"><strong>${esc(g.name)}</strong></label><small>${esc(g.category)} ${g.date?"· "+esc(g.date):""}</small><button class="light" onclick="removeItem('goals','${g.id}')">Delete</button></div>`).join("")||"<p>Add a goal for 2027.</p>";
  el("journalList").innerHTML=data.journals.map(j=>`<div class="item"><strong>${esc(j.date)} · ${esc(j.title)}</strong><p>${esc(j.text)}</p><button class="light" onclick="removeItem('journals','${j.id}')">Delete</button></div>`).join("")||"<p>Your journal entries will appear here.</p>";
- el("bookList").innerHTML=data.books.map(b=>`<div class="item"><strong>${esc(b.name)}</strong><small> · ${esc(b.author)}</small><p>${esc(b.status)} · ${b.progress}%</p><div class="progress"><div style="width:${b.progress}%"></div></div><label>Update progress (%)</label><input type="number" id="book_${b.id}" min="0" max="100" value="${b.progress}"><button onclick="let b=data.books.find(x=>x.id==='${b.id}');b.progress=Math.min(100,num('book_${b.id}'));b.status=b.progress===100?'Finished':'Reading';save()">Update</button> <button class="light" onclick="removeItem('books','${b.id}')">Delete</button></div>`).join("")||"<p>Your reading list is waiting for you.</p>";
+ el("bookList").innerHTML=data.books.map(b=>`<div class="item"><strong>${esc(b.name)}</strong> · ${esc(b.author)}<p>${esc(b.status)} · ${b.progress}%</p><div class="progress"><div style="width:${b.progress}%"></div></div><label>Update progress (%)</label><input type="number" id="book_${b.id}" min="0" max="100" value="${b.progress}"><button onclick="let b=data.books.find(x=>x.id==='${b.id}');b.progress=Math.min(100,num('book_${b.id}'));b.status=b.progress===100?'Finished':'Reading';save()">Update</button> <button class="light" onclick="removeItem('books','${b.id}')">Delete</button></div>`).join("")||"<p>Your reading list is waiting for you.</p>";
  let prime=data.prime||{};["vision","woman","primeGoals","achievements","monthlyReset","futureLetter"].forEach(k=>{if(el(k)&&!el(k).value)el(k).value=prime[k]||""});
  let start=new Date();start.setDate(start.getDate()-((start.getDay()+6)%7));let days=[];
- for(let i=0;i<7;i++){let d=new Date(start);d.setDate(start.getDate()+i);days.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));}
+ for(let i=0;i<7;i++){let d=new Date(start);d.setDate(start.getDate()+i);days.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))}
  let total=data.habits.length*7,done=0;
  el("habitList").innerHTML=data.habits.map(h=>{h.logs=h.logs||{};let count=days.filter(d=>h.logs[d]).length;done+=count;return `<div class="item"><strong>${esc(h.name)}</strong><div class="grid" style="grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px">${days.map((d,i)=>`<label style="text-align:center">${["M","T","W","T","F","S","S"][i]}<input type="checkbox" style="width:auto" ${h.logs[d]?"checked":""} onchange="toggleHabit('${h.id}','${d}')"></label>`).join("")}</div><small>${count}/7 days this week</small><button class="light" onclick="removeItem('habits','${h.id}')">Delete habit</button></div>`}).join("")||"<p>Add a habit to begin.</p>";
  el("habitProgress").innerHTML=`<p>${done} of ${total} weekly habit check-ins</p><div class="progress"><div style="width:${total?done/total*100:0}%"></div></div><small>${total?(done/total*100).toFixed(0):0}% weekly progress</small>`;
 }
+if(window.innerWidth<=750)el("sidebar").classList.add("hidden");
 render();
 </script>
 </body>
