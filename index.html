@@ -4,710 +4,588 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1b0b11">
+<meta name="theme-color" content="#f8f1eb">
 <title>My Little World 2027 ♡</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-html{background:#1b0b11;min-height:100%}
 :root{
---pink:#d98f9b;
---rose:#c17a91;
---pale:#f5e4eb;
---cream:#fff5f0;
---dark:#f5eaf0;
---bg:#1b0b11;
---white:#2a111b;
---green:#9bc9aa;
---red:#e58b9c;
---line:#512638;
---sage:#8b9e85;
---sage-light:#c6d4bd;
+ --bg:#f8f2ec;
+ --cream:#fffaf6;
+ --pink:#e9c9c8;
+ --rose:#bd7d86;
+ --roseDark:#8b535d;
+ --brown:#765d54;
+ --text:#4e403a;
+ --muted:#a18c83;
+ --line:#eaded5;
+ --green:#8c9d83;
+ --white:#fff;
 }
 *{box-sizing:border-box}
-html,body{width:100%;max-width:100%;margin:0;overflow-x:clip}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden}
 body{
-min-height:100vh;min-height:100dvh;
-font-family:'Poppins',sans-serif;
-background:radial-gradient(ellipse at top,#321522 0%,var(--bg) 55%);
-color:var(--dark);font-size:14px;line-height:1.6
+ font-family:Poppins,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ font-size:13px;
+ line-height:1.6;
 }
 header{
-background:linear-gradient(135deg,#3b101f,#6b2038 70%,#8f334f);
-padding:30px 20px 24px;border-radius:0 0 30px 30px;
-color:#fff;box-shadow:0 8px 24px #0004;
-position:relative;overflow:hidden
+ background:linear-gradient(120deg,#f1dfd5,#f9eee8,#ead2cf);
+ padding:30px 20px 25px;
+ border-radius:0 0 28px 28px;
+ position:relative;
+ overflow:hidden;
 }
 header:after{
-content:"♡";position:absolute;right:18px;top:8px;
-font-family:'Playfair Display',serif;font-size:76px;
-color:#ffffff12;pointer-events:none
+ content:"♡";
+ position:absolute;right:20px;top:10px;
+ font:90px "Playfair Display";color:#fff8;
 }
-header h1{margin:0;font-family:'Playfair Display',serif;font-size:clamp(25px,6vw,34px);font-weight:700}
-header p{margin:8px 0 0;color:#f0cbd8;font-size:13px}
-.date{font-size:12px;margin-top:15px;color:#e7bdcc}
-.container{width:100%;padding:20px 15px 110px;max-width:750px;margin:auto}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+header h1{
+ font:600 clamp(27px,6vw,36px) "Playfair Display";
+ margin:0;color:#76545a;
+}
+header p{margin:5px 0;color:#92766e}
+.date{font-size:12px;margin-top:12px;color:#92766e}
+.container{max-width:1050px;margin:auto;padding:18px 14px 100px}
+.page{display:none}
+.page.active{display:block}
+h2{font:600 25px "Playfair Display";color:#79555c;margin:8px 0 18px}
+h3{font:600 18px "Playfair Display";margin:0 0 12px;color:#79555c}
+h4{font:500 15px "Playfair Display";margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{
-background:linear-gradient(145deg,#2e1420,#26101a);
-border:1px solid #643044;border-radius:20px;padding:17px;
-box-shadow:0 5px 18px #0002
+ background:var(--cream);
+ border:1px solid var(--line);
+ border-radius:19px;
+ padding:17px;
+ box-shadow:0 3px 12px #765d5408;
+ min-width:0;
 }
-.card small{color:#cba5b4}
-.amount{font-size:clamp(19px,5vw,24px);font-weight:600;margin-top:8px;word-break:break-word;color:#ffe5ee}
-.section{margin-top:24px}
-h2{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;margin:0 0 15px;color:#f8dce6}
-h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:0 0 12px;color:#f4dce5}
+.card small{color:var(--muted)}
+.amount{font:600 23px "Playfair Display";color:var(--roseDark);margin-top:5px;overflow-wrap:anywhere}
+.section{margin-top:18px}
 button{
-background:linear-gradient(135deg,#a34b68,#78304b);
-color:white;border:1px solid #b76b86;border-radius:13px;
-padding:12px 15px;font-family:'Poppins',sans-serif;
-font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 3px 9px #0002
+ border:0;border-radius:12px;
+ background:var(--rose);color:white;
+ padding:11px 14px;font:500 12px Poppins;
+ cursor:pointer;
 }
-button:active{transform:scale(.98);filter:brightness(1.1)}
-button.secondary{background:#492032;color:#f4dce5;border-color:#6c3a50}
-button.delete{background:#48202d;color:#efb4c2;border-color:#633347}
+button:active{transform:scale(.98)}
+button.secondary{background:#f0e2dc;color:#79555c}
+button.delete{background:#f6e4e2;color:#9c5962}
+button.soft{background:#e4e9df;color:#60715b}
 input,select,textarea{
-width:100%;padding:12px;margin:5px 0 12px;
-border:1px solid #603047;border-radius:12px;
-background:#1d0c13;color:#f5eaf0;font:inherit;font-size:14px
+ width:100%;padding:11px 12px;margin:5px 0 12px;
+ border:1px solid var(--line);border-radius:11px;
+ background:white;color:var(--text);font:13px Poppins;
 }
-input:focus,select:focus,textarea:focus{outline:2px solid #a34b6877;border-color:#b76b86}
-input::placeholder,textarea::placeholder{color:#9d7d8b}
-textarea{min-height:90px;resize:vertical}
-label{font-size:12px;color:#d1aaba}
-form{margin-top:12px}
-.row{display:flex;gap:10px;align-items:center}
+input:focus,textarea:focus,select:focus{outline:2px solid #bd7d8644}
+input::placeholder,textarea::placeholder{color:#b5a49c}
+textarea{min-height:80px;resize:vertical}
+label{font-size:11px;color:var(--muted)}
+form{margin-top:10px}
+.row{display:flex;gap:9px;align-items:center}
 .row>*{flex:1;min-width:0}
-.nav{
-position:fixed;bottom:0;left:0;right:0;display:flex;overflow-x:auto;
-gap:5px;padding:9px 8px calc(10px + env(safe-area-inset-bottom));
-background:#210d16ee;backdrop-filter:blur(12px);
-box-shadow:0 -3px 15px #0005;z-index:5;border-top:1px solid #512638;
-scrollbar-width:thin
+.item{
+ background:#fffaf6;border:1px solid var(--line);
+ border-radius:14px;padding:14px;margin:10px 0;
 }
-.nav button{background:transparent;color:#c19aaa;padding:9px 12px;white-space:nowrap;font-size:12px;box-shadow:none;border:1px solid transparent}
-.nav button.active{background:#512638;color:#ffdce8;border-color:#8d4a65}
-.item{background:linear-gradient(145deg,#2e1420,#26101a);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
-.item strong{display:block;color:#ffe5ee}
-.item small{color:#c19aaa}
+.item strong{display:block;color:#79555c}
+.item small{color:var(--muted)}
 .item .row{margin-top:9px}
-.positive{color:var(--green)}
-.negative{color:var(--red)}
-.progress{height:9px;background:#512638;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:linear-gradient(90deg,#a34b68,#d28aa4);border-radius:20px}
-.hidden{display:none!important}
-.muted{color:#c19aaa;font-size:13px}
+.progress{height:8px;background:#eee1d9;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#bd7d86,#e3b6b6);border-radius:20px}
+.muted{color:var(--muted);font-size:12px}
 .center{text-align:center}
-.tag{display:inline-block;background:#512638;padding:5px 9px;border-radius:10px;font-size:12px}
-footer{text-align:center;font-size:12px;color:#b18b9b;padding:24px 10px}
-hr{border:0;border-top:1px solid var(--line)}
-
-/* BEAUTIFUL HABIT TRACKER */
-.habit-page{color:#f7e8e5}
-.habit-intro{color:#c9aab5;margin-top:-8px;margin-bottom:20px;font-size:13px}
-.habit-overview{
-background:linear-gradient(145deg,#f3e7e2,#eadbd5);
-color:#342b2b;border-radius:25px;padding:24px 18px;
-border:1px solid #e6c9c5;box-shadow:0 8px 20px #0002
+.tag{display:inline-block;background:#f0e2dc;padding:4px 8px;border-radius:9px;font-size:11px}
+.positive{color:#829579}
+.negative{color:#b46b77}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:5;
+ display:flex;overflow-x:auto;gap:4px;
+ padding:8px 7px calc(9px + env(safe-area-inset-bottom));
+ background:#fffaf6ee;backdrop-filter:blur(12px);
+ border-top:1px solid var(--line);
+ box-shadow:0 -4px 15px #765d5410;
 }
-.habit-overview h3{color:#3a3030;font-family:'Poppins',sans-serif;font-size:19px}
-.ring-wrap{display:flex;justify-content:center;margin:20px auto}
-.progress-ring{
-width:190px;height:190px;border-radius:50%;
-background:conic-gradient(var(--pink) var(--ring-progress,0%),#d9c9be 0);
-display:grid;place-items:center;position:relative;
-transition:background .4s ease
+.nav button{
+ background:transparent;color:#9a817a;
+ white-space:nowrap;padding:9px 12px;
+ border:1px solid transparent;box-shadow:none;
 }
-.progress-ring:before{
-content:"";position:absolute;inset:13px;border-radius:50%;
-background:#f3e7e2
+.nav button.active{background:#ead1d1;color:#79555c}
+.habit{
+ display:grid;grid-template-columns:minmax(100px,1fr) repeat(7,30px);
+ align-items:center;gap:5px;
+ padding:10px 0;border-bottom:1px solid #f0e5df;
 }
-.ring-content{position:relative;text-align:center;color:#332b2b}
-.ring-number{font-size:40px;font-weight:500;line-height:1.2}
-.ring-label{font-size:14px}
-.progress-legend{display:flex;justify-content:center;gap:20px;font-size:12px;color:#594d4d}
-.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.habit-start{
-display:block;width:100%;max-width:220px;margin:18px auto 0;
-background:linear-gradient(135deg,#d98f9b,#c67886);
-border:0;border-radius:30px;padding:13px;color:#fff
+.habit-name{font-size:12px;font-weight:500}
+.day{font-size:10px;text-align:center;color:var(--muted)}
+.check{
+ width:25px;height:25px;padding:0;
+ background:#f0e5de;color:#a28b81;
+ border-radius:8px;font-size:14px;
 }
-.streak-card{
-background:linear-gradient(145deg,#f3e7e2,#eadbd5);
-color:#332b2b;border-radius:24px;padding:20px;margin-top:15px;
-display:flex;align-items:center;justify-content:space-between;
-overflow:hidden;position:relative
+.check.done{background:#bd7d86;color:white}
+.habit-head{display:grid;grid-template-columns:minmax(100px,1fr) repeat(7,30px);gap:5px}
+.habit-head span{text-align:center;font-size:10px;color:var(--muted)}
+.streak{background:#f2e5dc;border-radius:14px;padding:13px;margin-top:12px}
+.streak strong{font:600 23px "Playfair Display";color:#8b535d}
+.gratitude-entry{background:#f7ece7;padding:12px;border-radius:12px;margin:8px 0}
+footer{text-align:center;color:#b29c91;font-size:11px;padding:25px 10px}
+.hidden{display:none!important}
+@media(min-width:650px){
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dashboard-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}
 }
-.streak-number{font-size:34px;font-weight:600;color:#332b2b}
-.streak-card small{color:#665757}
-.streak-leaf{font-size:45px;color:#82967c;opacity:.8}
-.habit-list{margin-top:20px}
-.habit-card{
-background:#f2e6e1;color:#332b2b;border:0;border-radius:23px;
-padding:16px;margin:13px 0;box-shadow:0 4px 12px #0002
+@media(max-width:380px){
+ .container{padding-left:10px;padding-right:10px}
+ .card{padding:13px}
+ .habit{grid-template-columns:minmax(85px,1fr) repeat(7,25px);gap:3px}
+ .habit-head{grid-template-columns:minmax(85px,1fr) repeat(7,25px);gap:3px}
+ .check{width:22px;height:22px}
 }
-.habit-top{display:flex;align-items:center;gap:12px}
-.habit-icon{
-width:55px;height:55px;min-width:55px;border-radius:15px;
-background:#879a81;color:#fff;display:grid;place-items:center;
-font-size:25px
-}
-.habit-title{font-size:17px;font-weight:600;color:#342c2c}
-.habit-subtitle{font-size:12px;color:#6c5d5d}
-.habit-check{
-width:38px;height:38px;min-width:38px;border-radius:50%;
-padding:0;border:0;background:#d9c9be;color:#fff;font-size:18px;
-box-shadow:none;margin-left:auto
-}
-.habit-check.checked{background:#879a81}
-.habit-bar{height:11px;background:#d9c9be;border-radius:30px;overflow:hidden;margin-top:15px}
-.habit-bar-fill{height:100%;background:#d98f9b;border-radius:30px;transition:width .3s}
-.habit-card .row{margin-top:12px}
-.habit-card button.small-btn{padding:7px 10px;font-size:11px;background:#e4d3ce;color:#5d4d4d;border:0;box-shadow:none}
-.habit-card button.small-btn.delete{background:#ead3d4;color:#8a4a55}
-.habit-month{
-background:#f2e6e1;color:#332b2b;border-radius:23px;padding:18px;margin-top:20px
-}
-.habit-month h3{color:#332b2b}
-.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
-.month-label{text-align:center;font-size:10px;color:#756666}
-.month-day{
-aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
-font-size:10px;background:#dfd1ca;color:#625656
-}
-.month-day.active{background:#879a81;color:white}
-.month-day.today{outline:2px solid #d98f9b;outline-offset:1px}
-.habit-summary{font-size:12px;color:#665757;margin-top:12px}
-.habit-add-card{margin-top:18px}
-.gratitude-entry{border-left:3px solid var(--rose);padding:8px 12px;margin:10px 0;background:#321725;border-radius:0 12px 12px 0}
-@media(max-width:430px){
-.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.card{padding:13px}.amount{font-size:19px}.nav button{padding:8px 10px}
-.container{padding-left:12px;padding-right:12px}
-}
-@media(min-width:700px){.container{max-width:850px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 
 <body>
 <header>
-<h1>♡ My Little World 2027</h1>
-<p>A little life, a little progress, a lot of love.</p>
-<div class="date" id="today"></div>
+ <h1>♡ My Little World 2027</h1>
+ <p>A little life, a little progress, a lot of love.</p>
+ <div class="date" id="today"></div>
 </header>
 
 <div class="container">
 
-<section id="home" class="page">
-<h2>My Dashboard ✨</h2>
-<div class="cards">
-<div class="card"><small>Monthly Income</small><div class="amount" id="income">$0</div></div>
-<div class="card"><small>Monthly Expenses</small><div class="amount" id="expenses">$0</div></div>
-<div class="card"><small>Money Left</small><div class="amount" id="balance">$0</div></div>
-<div class="card"><small>Total Debt</small><div class="amount" id="debtTotal">$0</div></div>
-<div class="card"><small>Savings</small><div class="amount" id="savingTotal">$0</div></div>
-<div class="card"><small>Transactions</small><div class="amount" id="transactionCount">0</div></div>
-</div>
-<div class="section card"><h3>♡ A gentle reminder</h3>Small steps count. You don't need to have everything figured out today.</div>
-<div class="section card">
-<h3>Today's Habits 🌸</h3><div id="todayHabitPreview"></div>
-<button onclick="showPage('habits')">Open Habit Tracker</button>
-</div>
-<div class="section card"><h3>Monthly Spending</h3><div id="spendingSummary"></div></div>
+<section id="home" class="page active">
+ <h2>My Life Dashboard ✨</h2>
+ <div class="cards">
+  <div class="card"><small>Monthly Income</small><div class="amount" id="income">$0</div></div>
+  <div class="card"><small>Monthly Expenses</small><div class="amount" id="expenses">$0</div></div>
+  <div class="card"><small>Money Left</small><div class="amount" id="balance">$0</div></div>
+  <div class="card"><small>Total Debt</small><div class="amount" id="debtTotal">$0</div></div>
+  <div class="card"><small>Total Savings</small><div class="amount" id="savingTotal">$0</div></div>
+  <div class="card"><small>Habits Today</small><div class="amount" id="habitProgress">0/0</div></div>
+ </div>
+
+ <div class="dashboard-grid">
+  <div>
+   <div class="section card">
+    <h3>Today's Progress 🌷</h3>
+    <div class="center">
+     <div class="amount" id="dailyPercent">0%</div>
+     <div class="progress"><div id="dailyBar" style="width:0%"></div></div>
+     <small>Little steps are still progress.</small>
+    </div>
+   </div>
+   <div class="section card">
+    <h3>My Habits Today ♡</h3>
+    <div id="todayHabits"></div>
+    <button onclick="showPage('habits')">Open Habit Tracker</button>
+   </div>
+  </div>
+  <div>
+   <div class="section card">
+    <h3>Today's Gratitude 🤍</h3>
+    <div id="todayGratitude"></div>
+    <button onclick="showPage('gratitude')">Write Today's Gratitude</button>
+   </div>
+   <div class="section card">
+    <h3>My Savings Dreams</h3>
+    <div id="homeSavings"></div>
+    <button onclick="showPage('savings')">View Savings Goals</button>
+   </div>
+  </div>
+ </div>
+ <div class="section card center">
+  <h3>A gentle reminder ♡</h3>
+  <p>You're allowed to be a work in progress and a beautiful life in progress.</p>
+ </div>
+ <div class="section card">
+  <h3>Monthly Spending</h3>
+  <div id="spendingSummary"></div>
+ </div>
 </section>
 
-<section id="money" class="page hidden">
-<h2>Money Tracker 💰</h2>
-<div class="card"><h3>Add a Transaction</h3>
-<form id="transactionForm">
-<label>Description</label><input id="txName" placeholder="Groceries, paycheck, coffee..." required>
-<label>Amount ($ CAD)</label><input id="txAmount" type="number" min="0.01" step="0.01" required>
-<label>Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select>
-<label>Category</label><select id="txCategory"><option>Food</option><option>Housing</option><option>Bills</option><option>Transportation</option><option>Kids & Family</option><option>Shopping</option><option>Health</option><option>Debt Payment</option><option>Savings</option><option>Personal</option><option>Salary</option><option>Benefits</option><option>Other</option></select>
-<label>Date</label><input id="txDate" type="date" required><button type="submit">＋ Add Transaction</button>
-</form></div>
-<div class="section"><h3>My Transactions</h3><div id="transactionList"></div></div>
+<section id="money" class="page">
+ <h2>Money Tracker 💰</h2>
+ <div class="card">
+  <h3>Add a Transaction</h3>
+  <form id="transactionForm">
+   <label>Description</label><input id="txName" placeholder="Groceries, paycheck, coffee..." required>
+   <label>Amount (CAD)</label><input id="txAmount" type="number" min=".01" step=".01" required>
+   <label>Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select>
+   <label>Category</label>
+   <select id="txCategory">
+    <option>Food</option><option>Housing</option><option>Bills</option>
+    <option>Transportation</option><option>Kids & Family</option>
+    <option>Shopping</option><option>Health</option><option>Debt Payment</option>
+    <option>Savings</option><option>Personal</option><option>Salary</option>
+    <option>Benefits</option><option>Other</option>
+   </select>
+   <label>Date</label><input id="txDate" type="date" required>
+   <button>＋ Add Transaction</button>
+  </form>
+ </div>
+ <div class="section"><h3>My Transactions</h3><div id="transactionList"></div></div>
 </section>
 
-<section id="budget" class="page hidden">
-<h2>Monthly Budget 🧾</h2>
-<div class="card"><h3>Set Your Budget</h3><form id="budgetForm">
-<label>Category</label><input id="budgetName" required>
-<label>Monthly Limit ($)</label><input id="budgetAmount" type="number" min="0" step=".01" required><button>＋ Save Budget</button>
-</form></div><div class="section"><div id="budgetList"></div></div>
+<section id="budget" class="page">
+ <h2>Monthly Budget 🧾</h2>
+ <div class="card"><h3>Set Your Budget</h3>
+  <form id="budgetForm">
+   <label>Category</label><input id="budgetName" required>
+   <label>Monthly Limit ($)</label><input id="budgetAmount" type="number" min="0" step=".01" required>
+   <button>＋ Save Budget</button>
+  </form>
+ </div>
+ <div class="section" id="budgetList"></div>
 </section>
 
-<section id="debts" class="page hidden">
-<h2>Debt Payoff Journey 💳</h2>
-<div class="card"><h3>Add or Update Debt</h3><form id="debtForm">
-<label>Debt Name</label><input id="debtName" required>
-<label>Current Balance ($)</label><input id="debtAmount" type="number" min="0" step=".01" required>
-<label>Interest Rate (%)</label><input id="debtRate" type="number" min="0" step=".01">
-<label>Minimum Monthly Payment ($)</label><input id="debtMinimum" type="number" min="0" step=".01">
-<button>＋ Save Debt</button></form></div><div class="section"><h3>My Debts</h3><div id="debtList"></div></div>
+<section id="debts" class="page">
+ <h2>Debt Payoff Journey 💳</h2>
+ <div class="card"><h3>Add or Update Debt</h3>
+  <form id="debtForm">
+   <label>Debt Name</label><input id="debtName" required>
+   <label>Current Balance ($)</label><input id="debtAmount" type="number" min="0" step=".01" required>
+   <label>Interest Rate (%)</label><input id="debtRate" type="number" min="0" step=".01">
+   <label>Minimum Monthly Payment ($)</label><input id="debtMinimum" type="number" min="0" step=".01">
+   <button>＋ Save Debt</button>
+  </form>
+ </div>
+ <div class="section"><h3>My Debts</h3><div id="debtList"></div></div>
 </section>
 
-<section id="savings" class="page hidden">
-<h2>Savings & Dreams 🐷</h2>
-<div class="card"><h3>Create a Savings Goal</h3>
-<form id="savingForm">
-<label>Goal Name</label><input id="savingName" placeholder="Emergency fund, vacation..." required>
-<label>Target Amount ($)</label><input id="savingTarget" type="number" min="1" step=".01" required>
-<label>Current Savings ($)</label><input id="savingCurrent" type="number" min="0" step=".01" value="0" required>
-<button>＋ Save Goal</button>
-</form></div>
-<div class="section"><div id="savingList"></div></div>
+<section id="savings" class="page">
+ <h2>Savings & Dreams 🐷</h2>
+ <div class="card"><h3>Create a Savings Goal</h3>
+  <form id="savingForm">
+   <label>Goal Name</label><input id="savingName" placeholder="Emergency fund, vacation..." required>
+   <label>Target Amount ($)</label><input id="savingTarget" type="number" min="1" step=".01" required>
+   <label>Current Savings ($)</label><input id="savingCurrent" type="number" min="0" step=".01" value="0" required>
+   <button>＋ Save Goal</button>
+  </form>
+ </div>
+ <div class="section"><div id="savingList"></div></div>
 </section>
 
-<section id="habits" class="page hidden habit-page">
-<h2>My Habit Tracker 🌸</h2>
-<p class="habit-intro">Little habits, a better me. Progress over perfection.</p>
-
-<div class="habit-overview">
-<h3>Today's Progress ✨</h3>
-<div class="ring-wrap">
-<div class="progress-ring" id="progressRing">
-<div class="ring-content">
-<div class="ring-number" id="habitPercent">0%</div>
-<div class="ring-label">Progress</div>
-</div>
-</div>
-</div>
-<div class="progress-legend">
-<span><i class="legend-dot" style="background:#d98f9b"></i>Completed</span>
-<span><i class="legend-dot" style="background:#d9c9be"></i>Remaining</span>
-</div>
-<button class="habit-start" onclick="showPage('habits')">Let's Keep Going ♡</button>
-</div>
-
-<div class="streak-card">
-<div><div class="streak-number"><span id="streakCount">0</span> Day Streak 🔥</div>
-<small>Showing up for yourself is a beautiful thing.</small></div>
-<div class="streak-leaf">🌿</div>
-</div>
-
-<div class="section">
-<h3>My Daily Habits</h3>
-<div id="habitList" class="habit-list"></div>
-</div>
-
-<div class="habit-month">
-<h3 id="monthTitle">My Monthly Progress</h3>
-<div class="month-grid" id="monthGrid"></div>
-<div class="habit-summary" id="monthSummary"></div>
-</div>
-
-<div class="card habit-add-card">
-<h3>Build a New Habit 🌷</h3>
-<form id="habitForm">
-<label>Habit Name</label><input id="habitName" placeholder="Drink water, read, walk..." required>
-<label>Choose an Icon</label>
-<select id="habitIcon">
-<option value="💧">💧 Hydration</option>
-<option value="📚">📚 Reading</option>
-<option value="🧘">🧘 Meditation</option>
-<option value="🏃">🏃 Movement</option>
-<option value="🌙">🌙 Sleep</option>
-<option value="🧴">🧴 Skincare</option>
-<option value="🙏">🙏 Prayer</option>
-<option value="🥗">🥗 Healthy Eating</option>
-<option value="✨">✨ Self-care</option>
-<option value="📝">📝 Journaling</option>
-<option value="🌸">🌸 Other</option>
-</select>
-<button>＋ Add My Habit</button>
-</form>
-</div>
+<section id="habits" class="page">
+ <h2>My Habit Tracker 🌸</h2>
+ <div class="card">
+  <h3>Build the life you love</h3>
+  <p class="muted">Check off your habits each day. Small steps, repeated, become a lifestyle.</p>
+  <form id="habitForm">
+   <label>New Habit</label><input id="habitName" placeholder="Drink water, read, walk..." required>
+   <button>＋ Add Habit</button>
+  </form>
+ </div>
+ <div class="section card">
+  <h3>This Week's Progress</h3>
+  <div class="habit-head">
+   <span>Habit</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+  </div>
+  <div id="habitList"></div>
+  <div class="streak">
+   <small>Today's habits completed</small>
+   <strong id="habitStreak">0 / 0</strong>
+   <div class="progress"><div id="habitBar" style="width:0%"></div></div>
+   <small id="habitMessage">Every little effort counts ♡</small>
+  </div>
+ </div>
 </section>
 
-<section id="gratitude" class="page hidden">
-<h2>Daily Gratitude 🌷</h2>
-<p class="muted">Pause for a moment and notice the good in your day.</p>
-<div class="card">
-<h3>Three Things I'm Grateful For Today ♡</h3>
-<form id="gratitudeForm">
-<label>Date</label><input id="gratitudeDate" type="date" required>
-<label>1. Something I'm grateful for</label><textarea id="gratitude1" placeholder="Today, I am grateful for..." required></textarea>
-<label>2. Another little blessing</label><textarea id="gratitude2" placeholder="Something that made me smile..." required></textarea>
-<label>3. One more thing</label><textarea id="gratitude3" placeholder="A person, a moment, or a little thing..." required></textarea>
-<button>Save Today's Gratitude ♡</button>
-</form>
-</div>
-<div class="section"><h3>My Gratitude Journal</h3><div id="gratitudeList"></div></div>
+<section id="gratitude" class="page">
+ <h2>Daily Gratitude 🤍</h2>
+ <div class="card">
+  <h3>Three Things I'm Grateful For Today</h3>
+  <p class="muted">Pause for a moment. Notice the good, even in an ordinary day.</p>
+  <form id="gratitudeForm">
+   <label>Date</label><input id="gratitudeDate" type="date" required>
+   <label>♡ One thing I'm grateful for</label><textarea id="gratitude1" placeholder="Today, I am grateful for..." required></textarea>
+   <label>♡ Another thing I'm grateful for</label><textarea id="gratitude2" placeholder="Something that made me smile..." required></textarea>
+   <label>♡ One more thing</label><textarea id="gratitude3" placeholder="A little blessing I noticed..." required></textarea>
+   <button>Save My Gratitude</button>
+  </form>
+ </div>
+ <div class="section"><h3>My Gratitude Memories</h3><div id="gratitudeList"></div></div>
 </section>
 
-<section id="journal" class="page hidden">
-<h2>My Journal ✍️</h2><div class="card"><form id="journalForm">
-<label>Date</label><input id="journalDate" type="date" required>
-<label>How am I feeling?</label><input id="journalMood">
-<label>My thoughts today</label><textarea id="journalText"></textarea>
-<label>What I want to remember</label><textarea id="journalRemember"></textarea><button>Save Journal</button>
-</form></div><div class="section"><h3>My Entries</h3><div id="journalList"></div></div>
+<section id="journal" class="page">
+ <h2>My Journal ✍️</h2>
+ <div class="card"><form id="journalForm">
+  <label>Date</label><input id="journalDate" type="date" required>
+  <label>How am I feeling?</label><input id="journalMood" placeholder="Happy, tired, hopeful...">
+  <label>My thoughts today</label><textarea id="journalText"></textarea>
+  <label>What I want to remember</label><textarea id="journalRemember"></textarea>
+  <button>Save Journal</button>
+ </form></div>
+ <div class="section"><h3>My Entries</h3><div id="journalList"></div></div>
 </section>
 
-<section id="books" class="page hidden">
-<h2>My Reading Corner 📚</h2><div class="card"><form id="bookForm">
-<label>Book Title</label><input id="bookName" required><label>Author</label><input id="bookAuthor">
-<label>Status</label><select id="bookStatus"><option>Want to Read</option><option>Reading</option><option>Finished</option></select>
-<label>My Notes</label><textarea id="bookNotes"></textarea><button>＋ Add Book</button>
-</form></div><div class="section"><div id="bookList"></div></div>
+<section id="books" class="page">
+ <h2>My Reading Corner 📚</h2>
+ <div class="card"><form id="bookForm">
+  <label>Book Title</label><input id="bookName" required>
+  <label>Author</label><input id="bookAuthor">
+  <label>Status</label><select id="bookStatus"><option>Want to Read</option><option>Reading</option><option>Finished</option></select>
+  <label>My Notes</label><textarea id="bookNotes"></textarea>
+  <button>＋ Add Book</button>
+ </form></div>
+ <div class="section"><div id="bookList"></div></div>
 </section>
 
-<section id="goals" class="page hidden">
-<h2>My 2027 Goals ✨</h2><div class="card"><form id="goalForm">
-<label>My Goal</label><input id="goalName" required><label>Why is this important to me?</label><textarea id="goalWhy"></textarea>
-<label>First little step</label><input id="goalStep"><button>＋ Add Goal</button>
-</form></div><div class="section"><div id="goalList"></div></div>
+<section id="goals" class="page">
+ <h2>My 2027 Goals ✨</h2>
+ <div class="card"><form id="goalForm">
+  <label>My Goal</label><input id="goalName" required>
+  <label>Why is this important to me?</label><textarea id="goalWhy"></textarea>
+  <label>First little step</label><input id="goalStep">
+  <button>＋ Add Goal</button>
+ </form></div>
+ <div class="section"><div id="goalList"></div></div>
 </section>
 
-<section id="settings" class="page hidden">
-<h2>My Settings ⚙️</h2><div class="card">
-<p>Your information is saved in this browser on this device.</p>
-<button class="secondary" onclick="exportData()">Download My Backup</button>
-<p class="muted">Save a backup regularly.</p><hr><h3>Restore Backup</h3>
-<input type="file" id="restoreFile" accept=".json"><button class="secondary" onclick="restoreData()">Restore My Data</button>
-<p class="muted">Restoring a backup replaces your current app data.</p><hr>
-<button class="delete" onclick="clearData()">Reset All App Data</button>
-</div></section>
+<section id="settings" class="page">
+ <h2>My Settings ⚙️</h2>
+ <div class="card">
+  <p>Your information is saved in this browser on this device.</p>
+  <button class="secondary" onclick="exportData()">Download My Backup</button>
+  <p class="muted">Save a backup regularly.</p>
+  <hr>
+  <h3>Restore Backup</h3>
+  <input type="file" id="restoreFile" accept=".json">
+  <button class="secondary" onclick="restoreData()">Restore My Data</button>
+  <p class="muted">Restoring a backup replaces current app data.</p>
+  <hr>
+  <button class="delete" onclick="clearData()">Reset All App Data</button>
+ </div>
+</section>
 
 <footer>Made with love ♡ My Little World 2027</footer>
 </div>
 
 <nav class="nav">
-<button class="active" onclick="showPage('home',this)">🏠 Home</button>
-<button onclick="showPage('money',this)">💰 Money</button>
-<button onclick="showPage('budget',this)">🧾 Budget</button>
-<button onclick="showPage('debts',this)">💳 Debt</button>
-<button onclick="showPage('savings',this)">🐷 Savings</button>
-<button onclick="showPage('habits',this)">🌸 Habits</button>
-<button onclick="showPage('gratitude',this)">🌷 Gratitude</button>
-<button onclick="showPage('journal',this)">✍️ Journal</button>
-<button onclick="showPage('books',this)">📚 Books</button>
-<button onclick="showPage('goals',this)">✨ Goals</button>
-<button onclick="showPage('settings',this)">⚙️ Settings</button>
+ <button class="active" onclick="showPage('home',this)">⌂ Home</button>
+ <button onclick="showPage('money',this)">♡ Money</button>
+ <button onclick="showPage('budget',this)">▤ Budget</button>
+ <button onclick="showPage('debts',this)">♧ Debt</button>
+ <button onclick="showPage('savings',this)">♡ Savings</button>
+ <button onclick="showPage('habits',this)">✓ Habits</button>
+ <button onclick="showPage('gratitude',this)">♡ Gratitude</button>
+ <button onclick="showPage('journal',this)">✎ Journal</button>
+ <button onclick="showPage('books',this)">▤ Books</button>
+ <button onclick="showPage('goals',this)">✧ Goals</button>
+ <button onclick="showPage('settings',this)">⚙ Settings</button>
 </nav>
 
 <script>
 const KEY="myLittleWorld2027";
-
 const defaults={
-transactions:[],budgets:[],debts:[],savings:[],
-habits:[],journals:[],books:[],goals:[],gratitude:[]
+ transactions:[],budgets:[],debts:[],savings:[],
+ tasks:[],habits:[],faith:[],journals:[],books:[],family:[],goals:[],
+ gratitude:[]
 };
-
 let data;
 try{
-data=JSON.parse(localStorage.getItem(KEY)||"null")||structuredClone(defaults);
-}catch(e){
-data=structuredClone(defaults);
-}
-
+ data=JSON.parse(localStorage.getItem(KEY)||"null")||{...defaults};
+}catch(e){data={...defaults};}
 Object.keys(defaults).forEach(k=>{
-if(!Array.isArray(data[k]))data[k]=[];
+ if(!Array.isArray(data[k]))data[k]=[];
 });
-
-/* Convert older habit data safely and keep old habits */
-data.habits.forEach(h=>{
-if(!h.history||typeof h.history!=="object")h.history={};
-if(h.done&&!h.history[today()])h.history[today()]=true;
-});
-
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(Number(n)||0);
 const today=()=>new Date().toLocaleDateString("en-CA");
-const dateObj=()=>new Date();
-$("today").textContent=dateObj().toLocaleDateString("en-CA",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+const dateNow=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;};
+const uid=()=>Date.now()+Math.random();
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("today").textContent=new Date().toLocaleDateString("en-CA",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+["txDate","gratitudeDate","journalDate"].forEach(id=>$(id).value=dateNow());
 
-["txDate","journalDate","gratitudeDate"].forEach(id=>$(id).value=today());
-
-function save(){
-localStorage.setItem(KEY,JSON.stringify(data));
-render();
-}
-
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
 function showPage(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-$(id).classList.remove("hidden");
-document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
-else document.querySelectorAll(".nav button").forEach(b=>{if(b.getAttribute("onclick")?.includes("'"+id+"'"))b.classList.add("active")});
-render();
-window.scrollTo(0,0);
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ window.scrollTo(0,0);render();
 }
-
-function addItem(arr,obj){
-data[arr].push({...obj,id:Date.now()+Math.random()});
-save();
-}
-
-function removeItem(arr,id){
-data[arr]=data[arr].filter(x=>x.id!==id);
-save();
-}
-
-function toggleItem(arr,id){
-let x=data[arr].find(x=>x.id===id);
-if(x)x.done=!x.done;
-save();
-}
-
-function list(arr,id,fn){
-$(id).innerHTML=data[arr].length?data[arr].map(x=>fn(x)).join(""):'<p class="muted">Nothing here yet. Add your first entry above 🌷</p>';
-}
-
+function addItem(arr,obj){data[arr].push({...obj,id:uid()});save();}
+function removeItem(arr,id){data[arr]=data[arr].filter(x=>String(x.id)!==String(id));save();}
 function itemCard(title,sub,buttons=""){
-return `<div class="item"><strong>${title}</strong><small>${sub||""}</small>${buttons}</div>`;
+ return `<div class="item"><strong>${safe(title)}</strong><small>${safe(sub||"")}</small>${buttons}</div>`;
 }
-
-function del(arr,id){
-return `<button class="delete" onclick="removeItem('${arr}',${id})">Delete</button>`;
+function del(arr,id){return `<button class="delete" onclick="removeItem('${arr}',${id})">Delete</button>`;}
+function list(arr,id,fn){
+ $(id).innerHTML=data[arr].length?data[arr].map(fn).join(""):'<p class="muted">Nothing here yet. Add your first entry above ♡</p>';
 }
+function progressBar(pct){return `<div class="progress"><div style="width:${Math.min(100,Math.max(0,pct))}%"></div></div>`;}
 
-function habitDone(h,date=today()){
-return !!h.history?.[date];
+function habitKey(date){return date;}
+function habitDone(h,date){
+ if(h.logs&&h.logs[date])return true;
+ if(h.done&&date===dateNow())return true;
+ return false;
 }
-
-function toggleHabit(id){
-const h=data.habits.find(x=>x.id===id);
-if(!h)return;
-if(!h.history)h.history={};
-h.history[today()]=!h.history[today()];
-h.done=!!h.history[today()];
-save();
+function toggleHabitDay(id,date){
+ let h=data.habits.find(x=>String(x.id)===String(id));
+ if(!h)return;
+ if(!h.logs)h.logs={};
+ if(h.logs[date])delete h.logs[date];
+ else h.logs[date]=true;
+ save();
 }
-
-function habitStreak(h){
-let streak=0;
-let d=new Date();
-if(!habitDone(h,today()))d.setDate(d.getDate()-1);
-while(habitDone(h,d.toLocaleDateString("en-CA"))){
-streak++;
-d.setDate(d.getDate()-1);
-}
-return streak;
-}
-
-function overallStreak(){
-let streak=0;
-let d=new Date();
-const hasToday=data.habits.length&&data.habits.every(h=>habitDone(h,today()));
-if(!hasToday)d.setDate(d.getDate()-1);
-while(data.habits.length&&data.habits.every(h=>habitDone(h,d.toLocaleDateString("en-CA")))){
-streak++;
-d.setDate(d.getDate()-1);
-}
-return streak;
-}
-
-function renderHabits(){
-const total=data.habits.length;
-const completed=data.habits.filter(h=>habitDone(h)).length;
-const pct=total?Math.round(completed/total*100):0;
-$("habitPercent").textContent=pct+"%";
-$("progressRing").style.setProperty("--ring-progress",pct+"%");
-$("streakCount").textContent=overallStreak();
-
-$("habitList").innerHTML=total?data.habits.map(h=>{
-const done=habitDone(h);
-const streak=habitStreak(h);
-return `<div class="habit-card">
-<div class="habit-top">
-<div class="habit-icon">${h.icon||"🌸"}</div>
-<div style="flex:1;min-width:0">
-<div class="habit-title">${escapeHTML(h.name)}</div>
-<div class="habit-subtitle">${done?"Completed today ♡":"A little progress every day"} · ${streak} day streak</div>
-</div>
-<button class="habit-check ${done?"checked":""}" onclick="toggleHabit(${h.id})">${done?"✓":"○"}</button>
-</div>
-<div class="habit-bar"><div class="habit-bar-fill" style="width:${done?100:0}%"></div></div>
-<div class="row">
-<small style="color:#6c5d5d">${done?"100% completed":"Not completed yet"}</small>
-<button class="small-btn delete" onclick="removeItem('habits',${h.id})">Remove</button>
-</div>
-</div>`;
-}).join(""):'<p class="muted">Add your first little habit below 🌷</p>';
-
-const d=new Date(),year=d.getFullYear(),month=d.getMonth(),days=new Date(year,month+1,0).getDate();
-const firstDay=new Date(year,month,1).getDay();
-$("monthTitle").textContent=d.toLocaleDateString("en-CA",{month:"long",year:"numeric"})+" Progress";
-let html=["S","M","T","W","T","F","S"].map(x=>`<div class="month-label">${x}</div>`).join("");
-for(let i=0;i<firstDay;i++)html+='<div></div>';
-let activeDays=0;
-for(let day=1;day<=days;day++){
-const date=new Date(year,month,day).toLocaleDateString("en-CA");
-const done=data.habits.length&&data.habits.every(h=>habitDone(h,date));
-if(done)activeDays++;
-html+=`<div class="month-day ${done?"active":""} ${date===today()?"today":""}">${day}</div>`;
-}
-$("monthGrid").innerHTML=html;
-$("monthSummary").textContent=`You completed all your habits on ${activeDays} day${activeDays===1?"":"s"} this month. Keep going, one day at a time ♡`;
-
-$("todayHabitPreview").innerHTML=total?data.habits.map(h=>`<div style="padding:7px 0">${habitDone(h)?"✓":"○"} ${escapeHTML(h.name)}</div>`).join(""):'<p class="muted">Add habits to start your daily routine.</p>';
-}
-
-function escapeHTML(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function weekDates(){
+ let d=new Date();let day=(d.getDay()+6)%7;
+ d.setDate(d.getDate()-day);
+ return Array.from({length:7},(_,i)=>{
+  let x=new Date(d);x.setDate(d.getDate()+i);
+  return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+ });
 }
 
 function render(){
-const month=today().slice(0,7);
-const tx=data.transactions.filter(t=>t.date?.startsWith(month));
-const income=tx.filter(t=>t.type==="income").reduce((s,t)=>s+(+t.amount||0),0);
-const expense=tx.filter(t=>t.type==="expense").reduce((s,t)=>s+(+t.amount||0),0);
+ const month=dateNow().slice(0,7);
+ const tx=data.transactions.filter(t=>t.date?.startsWith(month));
+ const income=tx.filter(t=>t.type==="income").reduce((s,t)=>s+(+t.amount||0),0);
+ const expense=tx.filter(t=>t.type==="expense").reduce((s,t)=>s+(+t.amount||0),0);
+ $("income").textContent=money(income);
+ $("expenses").textContent=money(expense);
+ $("balance").textContent=money(income-expense);
+ $("debtTotal").textContent=money(data.debts.reduce((s,d)=>s+(+d.amount||0),0));
+ $("savingTotal").textContent=money(data.savings.reduce((s,d)=>s+(+d.current||0),0));
 
-$("income").textContent=money(income);
-$("expenses").textContent=money(expense);
-$("balance").textContent=money(income-expense);
-$("debtTotal").textContent=money(data.debts.reduce((s,d)=>s+(+d.amount||0),0));
-$("savingTotal").textContent=money(data.savings.reduce((s,d)=>s+(+d.current||0),0));
-$("transactionCount").textContent=tx.length;
+ const dates=weekDates();
+ const todayDone=data.habits.filter(h=>habitDone(h,dateNow())).length;
+ const habitPct=data.habits.length?todayDone/data.habits.length*100:0;
+ $("habitProgress").textContent=`${todayDone}/${data.habits.length}`;
+ $("dailyPercent").textContent=Math.round(habitPct)+"%";
+ $("dailyBar").style.width=habitPct+"%";
 
-list("transactions","transactionList",t=>itemCard(escapeHTML(t.name),`${t.date} · ${escapeHTML(t.category)} · ${t.type}`,`<div class="row"><strong class="${t.type==="income"?"positive":"negative"}">${t.type==="income"?"+":"−"}${money(t.amount)}</strong>${del("transactions",t.id)}</div>`));
+ $("todayHabits").innerHTML=data.habits.slice(0,5).map(h=>
+  `<div class="gratitude-entry">${habitDone(h,dateNow())?"✓":"○"} ${safe(h.name)}</div>`
+ ).join("")||'<p class="muted">Add a habit to begin your journey.</p>';
 
-list("budgets","budgetList",b=>{
-const spent=tx.filter(t=>t.type==="expense"&&t.category.toLowerCase()===b.name.toLowerCase()).reduce((s,t)=>s+t.amount,0);
-const pct=Math.min(100,b.amount?spent/b.amount*100:0);
-return itemCard(escapeHTML(b.name),`${money(spent)} spent of ${money(b.amount)}`,`<div class="progress"><div style="width:${pct}%"></div></div><small>${pct.toFixed(0)}% used</small>${del("budgets",b.id)}`);
-});
+ $("todayGratitude").innerHTML=(()=>{
+  let g=data.gratitude.find(x=>x.date===dateNow());
+  return g?`<p>${safe(g.one)}</p><p>${safe(g.two)}</p><p>${safe(g.three)}</p>`:'<p class="muted">Notice three little blessings today.</p>';
+ })();
 
-list("debts","debtList",d=>itemCard(escapeHTML(d.name),`Rate: ${d.rate}% · Minimum: ${money(d.minimum)}`,`<div class="row"><strong>${money(d.amount)}</strong>${del("debts",d.id)}</div>`));
+ $("homeSavings").innerHTML=data.savings.slice(0,3).map(s=>{
+  let pct=s.target?(+s.current||0)/(+s.target||1)*100:0;
+  return `<div class="gratitude-entry"><strong>${safe(s.name)}</strong>${money(s.current)} / ${money(s.target)}${progressBar(pct)}</div>`;
+ }).join("")||'<p class="muted">Your savings dreams will appear here.</p>';
 
-list("savings","savingList",s=>{
-let pct=Math.min(100,s.target?s.current/s.target*100:0);
-return itemCard(escapeHTML(s.name),`${money(s.current)} saved of ${money(s.target)}`,
-`<div class="progress"><div style="width:${pct}%"></div></div>
-<small>${pct.toFixed(0)}% complete</small>
-<div class="row" style="margin-top:12px;align-items:end">
-<div><label for="deposit-${s.id}">Add money ($)</label>
-<input id="deposit-${s.id}" type="number" min="0.01" step="0.01" placeholder="Amount" style="margin-bottom:0"></div>
-<button onclick="addSavings(${s.id})">＋ Add Money</button>
-</div>
-<div style="margin-top:10px">${del("savings",s.id)}</div>`);
-});
+ list("transactions","transactionList",t=>itemCard(t.name,`${t.date} · ${t.category} · ${t.type}`,
+ `<div class="row"><strong class="${t.type==="income"?"positive":"negative"}">${t.type==="income"?"+":"−"}${money(t.amount)}</strong>${del("transactions",t.id)}</div>`));
 
-renderHabits();
+ list("budgets","budgetList",b=>{
+  const spent=tx.filter(t=>t.type==="expense"&&t.category.toLowerCase()===b.name.toLowerCase()).reduce((s,t)=>s+t.amount,0);
+  const pct=b.amount?spent/b.amount*100:0;
+  return itemCard(b.name,`${money(spent)} spent of ${money(b.amount)}`,
+  `${progressBar(pct)}<small>${pct.toFixed(0)}% used</small>${del("budgets",b.id)}`);
+ });
 
-list("journals","journalList",j=>itemCard(escapeHTML(j.date)+" · "+escapeHTML(j.mood),escapeHTML(j.text),`<p>${escapeHTML(j.remember||"")}</p>${del("journals",j.id)}`));
+ list("debts","debtList",d=>itemCard(d.name,`Rate: ${d.rate||0}% · Minimum: ${money(d.minimum||0)}`,
+ `<div class="row"><strong>${money(d.amount)}</strong>${del("debts",d.id)}</div>`));
 
-list("books","bookList",b=>itemCard(escapeHTML(b.name),escapeHTML(b.author)+" · "+escapeHTML(b.status),`<p>${escapeHTML(b.notes||"")}</p>${del("books",b.id)}`));
+ list("savings","savingList",s=>{
+  let pct=s.target?Math.min(100,(+s.current||0)/(+s.target||1)*100):0;
+  return itemCard(s.name,`${money(s.current)} saved of ${money(s.target)}`,
+  `${progressBar(pct)}<small>${pct.toFixed(0)}% complete</small>
+  <div class="row" style="margin-top:12px;align-items:end">
+   <div><label>Add money ($)</label><input id="deposit-${s.id}" type="number" min=".01" step=".01" placeholder="Amount"></div>
+   <button onclick="addSavings(${s.id})">＋ Add Money</button>
+  </div>${del("savings",s.id)}`);
+ });
 
-list("goals","goalList",g=>itemCard(escapeHTML(g.name),"Why: "+escapeHTML(g.why),`<p>First step: ${escapeHTML(g.step||"One little step at a time")}</p><button class="secondary" onclick="toggleItem('goals',${g.id})">${g.done?"✓ Achieved":"Mark Achieved"}</button>${del("goals",g.id)}`));
+ $("habitList").innerHTML=data.habits.map(h=>
+ `<div class="habit">
+  <span class="habit-name">${safe(h.name)}</span>
+  ${dates.map(d=>`<button class="check ${habitDone(h,d)?"done":""}" onclick="toggleHabitDay(${h.id},'${d}')">${habitDone(h,d)?"✓":"○"}</button>`).join("")}
+ </div>`).join("")||'<p class="muted">Add your first habit above ♡</p>';
 
-list("gratitude","gratitudeList",g=>itemCard("♡ "+escapeHTML(g.date),`<div class="gratitude-entry">1. ${escapeHTML(g.one)}</div><div class="gratitude-entry">2. ${escapeHTML(g.two)}</div><div class="gratitude-entry">3. ${escapeHTML(g.three)}</div>`,del("gratitude",g.id)));
+ $("habitStreak").textContent=`${todayDone} / ${data.habits.length}`;
+ $("habitBar").style.width=habitPct+"%";
+ $("habitMessage").textContent=habitPct===100&&data.habits.length?"You did it! Celebrate your progress 🌷":"Every little effort counts ♡";
 
-$("spendingSummary").innerHTML=[...new Set(tx.filter(t=>t.type==="expense").map(t=>t.category))].map(c=>{
-let total=tx.filter(t=>t.type==="expense"&&t.category===c).reduce((s,t)=>s+t.amount,0);
-return `<div class="item">${escapeHTML(c)}<strong>${money(total)}</strong></div>`;
-}).join("")||'<p class="muted">Your spending summary will appear here.</p>';
+ list("gratitude","gratitudeList",g=>itemCard("♡ "+g.date,
+ `<div class="gratitude-entry">1. ${safe(g.one)}</div><div class="gratitude-entry">2. ${safe(g.two)}</div><div class="gratitude-entry">3. ${safe(g.three)}</div>`,
+ del("gratitude",g.id)));
+
+ list("journals","journalList",j=>itemCard(j.date+" · "+j.mood,j.text,
+ `<p>${safe(j.remember||"")}</p>${del("journals",j.id)}`));
+
+ list("books","bookList",b=>itemCard(b.name,b.author+" · "+b.status,
+ `<p>${safe(b.notes||"")}</p>${del("books",b.id)}`));
+
+ list("goals","goalList",g=>itemCard(g.name,"Why: "+g.why,
+ `<p>First step: ${safe(g.step||"One little step at a time")}</p>
+ <button class="secondary" onclick="toggleGoal(${g.id})">${g.done?"✓ Achieved":"Mark Achieved"}</button>${del("goals",g.id)}`));
+
+ $("spendingSummary").innerHTML=[...new Set(tx.filter(t=>t.type==="expense").map(t=>t.category))].map(c=>{
+  let total=tx.filter(t=>t.type==="expense"&&t.category===c).reduce((s,t)=>s+t.amount,0);
+  return `<div class="item">${safe(c)}<strong>${money(total)}</strong></div>`;
+ }).join("")||'<p class="muted">Your spending summary will appear here.</p>';
 }
-
+function toggleGoal(id){let g=data.goals.find(x=>String(x.id)===String(id));if(g)g.done=!g.done;save();}
 function addSavings(id){
-const field=$("deposit-"+id);
-const amount=Number(field.value);
-if(!amount||amount<=0){alert("Please enter an amount greater than $0.");return;}
-const goal=data.savings.find(s=>s.id===id);
-if(!goal){alert("Savings goal not found.");return;}
-goal.current=(Number(goal.current)||0)+amount;
-save();
-alert("Savings added! Your goal has been updated ❤️");
+ const amount=Number($("deposit-"+id).value);
+ if(!amount||amount<=0)return alert("Please enter an amount greater than $0.");
+ const goal=data.savings.find(s=>String(s.id)===String(id));
+ if(!goal)return alert("Savings goal not found.");
+ goal.current=(Number(goal.current)||0)+amount;
+ save();alert("Savings added! Your goal has been updated ♡");
 }
 
 $("transactionForm").onsubmit=e=>{
-e.preventDefault();
-addItem("transactions",{name:$("txName").value,amount:+$("txAmount").value,type:$("txType").value,category:$("txCategory").value,date:$("txDate").value});
-e.target.reset();$("txDate").value=today();
+ e.preventDefault();
+ addItem("transactions",{name:$("txName").value,amount:+$("txAmount").value,type:$("txType").value,category:$("txCategory").value,date:$("txDate").value});
+ e.target.reset();$("txDate").value=dateNow();
 };
-
-$("budgetForm").onsubmit=e=>{
-e.preventDefault();
-addItem("budgets",{name:$("budgetName").value,amount:+$("budgetAmount").value});
-e.target.reset();
-};
-
-$("debtForm").onsubmit=e=>{
-e.preventDefault();
-addItem("debts",{name:$("debtName").value,amount:+$("debtAmount").value,rate:+$("debtRate").value||0,minimum:+$("debtMinimum").value||0});
-e.target.reset();
-};
-
-$("savingForm").onsubmit=e=>{
-e.preventDefault();
-addItem("savings",{name:$("savingName").value,target:+$("savingTarget").value,current:+$("savingCurrent").value});
-e.target.reset();
-};
-
-$("habitForm").onsubmit=e=>{
-e.preventDefault();
-addItem("habits",{name:$("habitName").value,icon:$("habitIcon").value,history:{},done:false});
-e.target.reset();
-};
-
-$("journalForm").onsubmit=e=>{
-e.preventDefault();
-addItem("journals",{date:$("journalDate").value,mood:$("journalMood").value,text:$("journalText").value,remember:$("journalRemember").value});
-e.target.reset();$("journalDate").value=today();
-};
-
-$("bookForm").onsubmit=e=>{
-e.preventDefault();
-addItem("books",{name:$("bookName").value,author:$("bookAuthor").value,status:$("bookStatus").value,notes:$("bookNotes").value});
-e.target.reset();
-};
-
-$("goalForm").onsubmit=e=>{
-e.preventDefault();
-addItem("goals",{name:$("goalName").value,why:$("goalWhy").value,step:$("goalStep").value,done:false});
-e.target.reset();
-};
-
+$("budgetForm").onsubmit=e=>{e.preventDefault();addItem("budgets",{name:$("budgetName").value,amount:+$("budgetAmount").value});e.target.reset();};
+$("debtForm").onsubmit=e=>{e.preventDefault();addItem("debts",{name:$("debtName").value,amount:+$("debtAmount").value,rate:+$("debtRate").value||0,minimum:+$("debtMinimum").value||0});e.target.reset();};
+$("savingForm").onsubmit=e=>{e.preventDefault();addItem("savings",{name:$("savingName").value,target:+$("savingTarget").value,current:+$("savingCurrent").value});e.target.reset();};
+$("habitForm").onsubmit=e=>{e.preventDefault();addItem("habits",{name:$("habitName").value,done:false,logs:{}});e.target.reset();};
 $("gratitudeForm").onsubmit=e=>{
-e.preventDefault();
-const date=$("gratitudeDate").value;
-const existing=data.gratitude.find(g=>g.date===date);
-const entry={date,one:$("gratitude1").value,two:$("gratitude2").value,three:$("gratitude3").value};
-if(existing)Object.assign(existing,entry);
-else addItem("gratitude",entry);
-save();
-e.target.reset();$("gratitudeDate").value=today();
-alert("Your gratitude entry has been saved ♡");
+ e.preventDefault();
+ const date=$("gratitudeDate").value;
+ const old=data.gratitude.find(g=>g.date===date);
+ const obj={date,one:$("gratitude1").value,two:$("gratitude2").value,three:$("gratitude3").value};
+ if(old)Object.assign(old,obj);else addItem("gratitude",obj);
+ save();e.target.reset();$("gratitudeDate").value=dateNow();
 };
+$("journalForm").onsubmit=e=>{e.preventDefault();addItem("journals",{date:$("journalDate").value,mood:$("journalMood").value,text:$("journalText").value,remember:$("journalRemember").value});e.target.reset();$("journalDate").value=dateNow();};
+$("bookForm").onsubmit=e=>{e.preventDefault();addItem("books",{name:$("bookName").value,author:$("bookAuthor").value,status:$("bookStatus").value,notes:$("bookNotes").value});e.target.reset();};
+$("goalForm").onsubmit=e=>{e.preventDefault();addItem("goals",{name:$("goalName").value,why:$("goalWhy").value,step:$("goalStep").value,done:false});e.target.reset();};
 
 function exportData(){
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="my-little-world-backup.json";
-a.click();
-URL.revokeObjectURL(a.href);
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="my-little-world-backup.json";a.click();URL.revokeObjectURL(a.href);
 }
-
 function restoreData(){
-const file=$("restoreFile").files[0];
-if(!file)return alert("Please choose a backup file first.");
-const reader=new FileReader();
-reader.onload=()=>{
-try{
-const restored=JSON.parse(reader.result);
-if(!restored||typeof restored!=="object")throw new Error("Invalid");
-data=restored;
-Object.keys(defaults).forEach(k=>{if(!Array.isArray(data[k]))data[k]=[];});
-data.habits.forEach(h=>{if(!h.history||typeof h.history!=="object")h.history={};});
-save();
-alert("Backup restored! 🌷");
-}catch(e){alert("That file is not a valid backup.");}
-};
-reader.readAsText(file);
+ const file=$("restoreFile").files[0];
+ if(!file)return alert("Please choose a backup file first.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const restored=JSON.parse(reader.result);
+   if(!restored||typeof restored!=="object")throw Error();
+   Object.keys(defaults).forEach(k=>{if(!Array.isArray(restored[k]))restored[k]=[];});
+   data=restored;save();alert("Backup restored! ♡");
+  }catch(e){alert("That file is not a valid backup.");}
+ };
+ reader.readAsText(file);
 }
-
 function clearData(){
-if(confirm("This will delete all your saved app data from this browser. Download a backup first. Continue?")){
-localStorage.removeItem(KEY);
-data=structuredClone(defaults);
-save();
+ if(confirm("This will delete all your saved app data from this browser. Download a backup first. Continue?")){
+  localStorage.removeItem(KEY);data={...defaults};save();
+ }
 }
-}
-
 render();
 </script>
 </body>
