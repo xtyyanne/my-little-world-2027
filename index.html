@@ -4,65 +4,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#3b101f">
-<title>My Little World 2027 🍷</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>My Little World 2027 ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --pink:#8f334f;
-  --pale:#f1dce3;
+  --pink:#a34b68;
+  --rose:#c17a91;
+  --pale:#f5e4eb;
+  --cream:#fff5f0;
   --dark:#f5eaf0;
   --bg:#1b0b11;
   --white:#2a111b;
-  --green:#8fc5a1;
+  --green:#9bc9aa;
   --red:#e58b9c;
   --line:#512638;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--dark)}
-header{background:linear-gradient(135deg,#3b101f,#6b2038);padding:28px 20px 22px;border-radius:0 0 28px 28px;color:#fff}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0;color:#e7bdcc}
-.date{font-size:13px;margin-top:14px;color:#e7bdcc}
-.container{padding:18px 15px 90px;max-width:750px;margin:auto}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',sans-serif;background:radial-gradient(ellipse at top,#321522 0%,var(--bg) 55%);color:var(--dark);font-size:14px;line-height:1.6}
+header{background:linear-gradient(135deg,#3b101f,#6b2038 70%,#8f334f);padding:30px 20px 24px;border-radius:0 0 30px 30px;color:#fff;box-shadow:0 8px 24px #0004;position:relative;overflow:hidden}
+header:after{content:"♡";position:absolute;right:18px;top:8px;font-family:'Playfair Display',serif;font-size:76px;color:#ffffff12;pointer-events:none}
+header h1{margin:0;font-family:'Playfair Display',serif;font-size:clamp(25px,6vw,34px);font-weight:700;letter-spacing:.2px}
+header p{margin:8px 0 0;color:#f0cbd8;font-size:13px}
+.date{font-size:12px;margin-top:15px;color:#e7bdcc}
+.container{padding:20px 15px 110px;max-width:750px;margin:auto}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 3px 12px #00000022}
-.card small{color:#c19aaa}
-.amount{font-size:22px;font-weight:700;margin-top:8px;word-break:break-word}
+.card{background:linear-gradient(145deg,#2e1420,#26101a);border:1px solid #643044;border-radius:20px;padding:17px;box-shadow:0 5px 18px #0002}
+.card small{color:#cba5b4}
+.amount{font-size:clamp(19px,5vw,24px);font-weight:600;margin-top:8px;word-break:break-word;color:#ffe5ee}
 .section{margin-top:24px}
-h2{font-size:19px;margin:0 0 14px;color:#f4dce5}
-h3{font-size:15px;margin:0 0 12px;color:#f4dce5}
-button{background:var(--pink);color:white;border:0;border-radius:12px;padding:12px 15px;font-size:14px;font-weight:600;cursor:pointer}
-button.secondary{background:#492032;color:#f4dce5}
-button.delete{background:#48202d;color:#efb4c2}
-input,select,textarea{width:100%;padding:12px;margin:5px 0 12px;border:1px solid var(--line);border-radius:11px;background:#1d0c13;color:#f5eaf0;font:inherit}
+h2{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;margin:0 0 15px;color:#f8dce6}
+h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin:0 0 12px;color:#f4dce5}
+button{background:linear-gradient(135deg,#a34b68,#78304b);color:white;border:1px solid #b76b86;border-radius:13px;padding:12px 15px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 3px 9px #0002;transition:transform .15s,filter .15s}
+button:active{transform:scale(.98);filter:brightness(1.1)}
+button.secondary{background:#492032;color:#f4dce5;border-color:#6c3a50}
+button.delete{background:#48202d;color:#efb4c2;border-color:#633347}
+input,select,textarea{width:100%;padding:12px;margin:5px 0 12px;border:1px solid #603047;border-radius:12px;background:#1d0c13;color:#f5eaf0;font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid #a34b6877;border-color:#b76b86}
 input::placeholder,textarea::placeholder{color:#9d7d8b}
 textarea{min-height:90px;resize:vertical}
-label{font-size:13px;color:#c19aaa}
+label{font-size:12px;color:#d1aaba}
 form{margin-top:12px}
 .row{display:flex;gap:10px;align-items:center}
-.row>*{flex:1}
-.nav{position:fixed;bottom:0;left:0;right:0;display:flex;overflow-x:auto;gap:5px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#210d16;box-shadow:0 -3px 15px #0005;z-index:5;border-top:1px solid #512638}
-.nav button{background:transparent;color:#c19aaa;padding:9px 12px;white-space:nowrap;font-size:12px}
-.nav button.active{background:#512638;color:#ffdce8}
-.item{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}
-.item strong{display:block}
+.row>*{flex:1;min-width:0}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;overflow-x:auto;gap:5px;padding:9px 8px calc(10px + env(safe-area-inset-bottom));background:#210d16ee;backdrop-filter:blur(12px);box-shadow:0 -3px 15px #0005;z-index:5;border-top:1px solid #512638;scrollbar-width:thin}
+.nav button{background:transparent;color:#c19aaa;padding:9px 12px;white-space:nowrap;font-size:12px;box-shadow:none;border:1px solid transparent}
+.nav button.active{background:#512638;color:#ffdce8;border-color:#8d4a65}
+.item{background:linear-gradient(145deg,#2e1420,#26101a);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
+.item strong{display:block;color:#ffe5ee}
 .item small{color:#c19aaa}
 .item .row{margin-top:9px}
 .positive{color:var(--green)}
 .negative{color:var(--red)}
 .progress{height:9px;background:#512638;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:#b45b7b;border-radius:20px}
+.progress div{height:100%;background:linear-gradient(90deg,#a34b68,#d28aa4);border-radius:20px}
 .hidden{display:none!important}
 .muted{color:#c19aaa;font-size:13px}
 .center{text-align:center}
 .tag{display:inline-block;background:#512638;padding:5px 9px;border-radius:10px;font-size:12px}
-footer{text-align:center;font-size:12px;color:#b18b9b;padding:20px}
+footer{text-align:center;font-size:12px;color:#b18b9b;padding:24px 10px}
 hr{border:0;border-top:1px solid var(--line)}
+@media(max-width:380px){.cards{gap:9px}.card{padding:13px}.amount{font-size:19px}.nav button{padding:8px 10px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>🍷 My Little World 2027</h1>
+  <h1>♡ My Little World 2027</h1>
   <p>A little life, a little progress, a lot of love.</p>
   <div class="date" id="today"></div>
 </header>
@@ -79,7 +86,7 @@ hr{border:0;border-top:1px solid var(--line)}
     <div class="card"><small>Transactions</small><div class="amount" id="transactionCount">0</div></div>
   </div>
   <div class="section card">
-    <h3>✨ A gentle reminder</h3>
+    <h3>♡ A gentle reminder</h3>
     Small steps count. You don't need to have everything figured out today.
   </div>
   <div class="section card">
@@ -98,317 +105,101 @@ hr{border:0;border-top:1px solid var(--line)}
   <div class="card">
     <h3>Add a Transaction</h3>
     <form id="transactionForm">
-      <label>Description</label>
-      <input id="txName" placeholder="Groceries, paycheck, coffee..." required>
-      <label>Amount ($ CAD)</label>
-      <input id="txAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
-      <label>Type</label>
-      <select id="txType">
-        <option value="expense">Expense</option>
-        <option value="income">Income</option>
-      </select>
-      <label>Category</label>
-      <select id="txCategory">
-        <option>Food</option><option>Housing</option><option>Bills</option>
-        <option>Transportation</option><option>Kids & Family</option>
-        <option>Shopping</option><option>Health</option><option>Debt Payment</option>
-        <option>Savings</option><option>Personal</option><option>Salary</option>
-        <option>Benefits</option><option>Other</option>
-      </select>
-      <label>Date</label>
-      <input id="txDate" type="date" required>
-      <button type="submit">＋ Add Transaction</button>
+      <label>Description</label><input id="txName" placeholder="Groceries, paycheck, coffee..." required>
+      <label>Amount ($ CAD)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+      <label>Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select>
+      <label>Category</label><select id="txCategory"><option>Food</option><option>Housing</option><option>Bills</option><option>Transportation</option><option>Kids & Family</option><option>Shopping</option><option>Health</option><option>Debt Payment</option><option>Savings</option><option>Personal</option><option>Salary</option><option>Benefits</option><option>Other</option></select>
+      <label>Date</label><input id="txDate" type="date" required><button type="submit">＋ Add Transaction</button>
     </form>
   </div>
-  <div class="section">
-    <h3>My Transactions</h3>
-    <div id="transactionList"></div>
-  </div>
+  <div class="section"><h3>My Transactions</h3><div id="transactionList"></div></div>
 </section>
 
 <section id="budget" class="page hidden">
-  <h2>Monthly Budget 🧾</h2>
-  <div class="card">
-    <h3>Set Your Budget</h3>
-    <form id="budgetForm">
-      <label>Category</label>
-      <input id="budgetName" placeholder="Groceries, bills, etc." required>
-      <label>Monthly Limit ($)</label>
-      <input id="budgetAmount" type="number" min="0" step=".01" required>
-      <button>＋ Save Budget</button>
-    </form>
-  </div>
-  <div class="section"><div id="budgetList"></div></div>
+  <h2>Monthly Budget 🧾</h2><div class="card"><h3>Set Your Budget</h3><form id="budgetForm"><label>Category</label><input id="budgetName" placeholder="Groceries, bills, etc." required><label>Monthly Limit ($)</label><input id="budgetAmount" type="number" min="0" step=".01" required><button>＋ Save Budget</button></form></div><div class="section"><div id="budgetList"></div></div>
 </section>
 
 <section id="debts" class="page hidden">
-  <h2>Debt Payoff Journey 💳</h2>
-  <div class="card">
-    <h3>Add or Update Debt</h3>
-    <form id="debtForm">
-      <label>Debt Name</label>
-      <input id="debtName" placeholder="Credit card, loan..." required>
-      <label>Current Balance ($)</label>
-      <input id="debtAmount" type="number" min="0" step=".01" required>
-      <label>Interest Rate (%)</label>
-      <input id="debtRate" type="number" min="0" step=".01" placeholder="0">
-      <label>Minimum Monthly Payment ($)</label>
-      <input id="debtMinimum" type="number" min="0" step=".01" placeholder="0">
-      <button>＋ Save Debt</button>
-    </form>
-  </div>
-  <div class="section">
-    <h3>My Debts</h3>
-    <div id="debtList"></div>
-  </div>
+  <h2>Debt Payoff Journey 💳</h2><div class="card"><h3>Add or Update Debt</h3><form id="debtForm"><label>Debt Name</label><input id="debtName" placeholder="Credit card, loan..." required><label>Current Balance ($)</label><input id="debtAmount" type="number" min="0" step=".01" required><label>Interest Rate (%)</label><input id="debtRate" type="number" min="0" step=".01" placeholder="0"><label>Minimum Monthly Payment ($)</label><input id="debtMinimum" type="number" min="0" step=".01" placeholder="0"><button>＋ Save Debt</button></form></div><div class="section"><h3>My Debts</h3><div id="debtList"></div></div>
 </section>
 
 <section id="savings" class="page hidden">
-  <h2>Savings & Dreams 🐷</h2>
-  <div class="card">
-    <h3>Create a Savings Goal</h3>
-    <form id="savingForm">
-      <label>Goal Name</label>
-      <input id="savingName" placeholder="Emergency fund, vacation..." required>
-      <label>Target Amount ($)</label>
-      <input id="savingTarget" type="number" min="1" step=".01" required>
-      <label>Current Savings ($)</label>
-      <input id="savingCurrent" type="number" min="0" step=".01" required>
-      <button>＋ Save Goal</button>
-    </form>
-  </div>
-  <div class="section"><div id="savingList"></div></div>
+  <h2>Savings & Dreams 🐷</h2><div class="card"><h3>Create a Savings Goal</h3><form id="savingForm"><label>Goal Name</label><input id="savingName" placeholder="Emergency fund, vacation..." required><label>Target Amount ($)</label><input id="savingTarget" type="number" min="1" step=".01" required><label>Current Savings ($)</label><input id="savingCurrent" type="number" min="0" step=".01" required><button>＋ Save Goal</button></form></div><div class="section"><div id="savingList"></div></div>
 </section>
 
 <section id="planner" class="page hidden">
-  <h2>My Planner 📅</h2>
-  <div class="card">
-    <h3>Add a Task</h3>
-    <form id="taskForm">
-      <label>Task</label>
-      <input id="taskName" placeholder="What do I need to do?" required>
-      <label>Date</label>
-      <input id="taskDate" type="date" required>
-      <button>＋ Add Task</button>
-    </form>
-  </div>
-  <div class="section"><h3>My Tasks</h3><div id="taskList"></div></div>
+  <h2>My Planner 📅</h2><div class="card"><h3>Add a Task</h3><form id="taskForm"><label>Task</label><input id="taskName" placeholder="What do I need to do?" required><label>Date</label><input id="taskDate" type="date" required><button>＋ Add Task</button></form></div><div class="section"><h3>My Tasks</h3><div id="taskList"></div></div>
 </section>
 
 <section id="habits" class="page hidden">
-  <h2>My Habits 🌸</h2>
-  <div class="card">
-    <form id="habitForm">
-      <label>Habit to Build</label>
-      <input id="habitName" placeholder="Read, walk, drink water..." required>
-      <button>＋ Add Habit</button>
-    </form>
-  </div>
-  <div class="section"><div id="habitList"></div></div>
+  <h2>My Habits 🌸</h2><div class="card"><form id="habitForm"><label>Habit to Build</label><input id="habitName" placeholder="Read, walk, drink water..." required><button>＋ Add Habit</button></form></div><div class="section"><div id="habitList"></div></div>
 </section>
 
 <section id="faith" class="page hidden">
-  <h2>Faith & Bible Journey 📖</h2>
-  <div class="card">
-    <h3>Bible Reading</h3>
-    <form id="faithForm">
-      <label>Book & Chapter</label>
-      <input id="faithReading" placeholder="John 1" required>
-      <label>What stood out to me?</label>
-      <textarea id="faithNote" placeholder="What is Jesus teaching me?"></textarea>
-      <label>Prayer</label>
-      <textarea id="faithPrayer" placeholder="My prayer today..."></textarea>
-      <label>Gratitude</label>
-      <textarea id="faithGratitude" placeholder="Today I am thankful for..."></textarea>
-      <button>Save Reflection</button>
-    </form>
-  </div>
-  <div class="section"><h3>My Reflections</h3><div id="faithList"></div></div>
+  <h2>Faith & Bible Journey 📖</h2><div class="card"><h3>Bible Reading</h3><form id="faithForm"><label>Book & Chapter</label><input id="faithReading" placeholder="John 1" required><label>What stood out to me?</label><textarea id="faithNote" placeholder="What is Jesus teaching me?"></textarea><label>Prayer</label><textarea id="faithPrayer" placeholder="My prayer today..."></textarea><label>Gratitude</label><textarea id="faithGratitude" placeholder="Today I am thankful for..."></textarea><button>Save Reflection</button></form></div><div class="section"><h3>My Reflections</h3><div id="faithList"></div></div>
 </section>
 
 <section id="journal" class="page hidden">
-  <h2>My Journal ✍️</h2>
-  <div class="card">
-    <form id="journalForm">
-      <label>Date</label>
-      <input id="journalDate" type="date" required>
-      <label>How am I feeling?</label>
-      <input id="journalMood" placeholder="Happy, tired, grateful...">
-      <label>My thoughts today</label>
-      <textarea id="journalText" placeholder="A little space just for me..."></textarea>
-      <label>What I want to remember</label>
-      <textarea id="journalRemember"></textarea>
-      <button>Save Journal</button>
-    </form>
-  </div>
-  <div class="section"><h3>My Entries</h3><div id="journalList"></div></div>
+  <h2>My Journal ✍️</h2><div class="card"><form id="journalForm"><label>Date</label><input id="journalDate" type="date" required><label>Mood</label><select id="journalMood"><option>😊 Happy</option><option>😌 Peaceful</option><option>🙏 Grateful</option><option>😔 Sad</option><option>😰 Anxious</option><option>😴 Tired</option><option>💪 Motivated</option></select><label>Today I want to write...</label><textarea id="journalText" placeholder="Write about your day..."></textarea><label>What I want to remember</label><textarea id="journalRemember" placeholder="A thought, a lesson, a moment..."></textarea><button>Save Journal Entry</button></form></div><div class="section"><h3>My Entries</h3><div id="journalList"></div></div>
 </section>
 
 <section id="books" class="page hidden">
-  <h2>My Reading Corner 📚</h2>
-  <div class="card">
-    <form id="bookForm">
-      <label>Book Title</label>
-      <input id="bookName" placeholder="Title of the book" required>
-      <label>Author</label>
-      <input id="bookAuthor" placeholder="Author">
-      <label>Status</label>
-      <select id="bookStatus">
-        <option>Want to Read</option><option>Reading</option><option>Finished</option>
-      </select>
-      <label>My Notes</label>
-      <textarea id="bookNotes"></textarea>
-      <button>＋ Add Book</button>
-    </form>
-  </div>
-  <div class="section"><div id="bookList"></div></div>
+  <h2>My Reading Corner 📚</h2><div class="card"><h3>Add a Book</h3><form id="bookForm"><label>Book Title</label><input id="bookName" placeholder="Book title" required><label>Author</label><input id="bookAuthor" placeholder="Author"><label>Status</label><select id="bookStatus"><option>Want to Read</option><option>Reading</option><option>Finished</option></select><label>Notes</label><textarea id="bookNotes" placeholder="Thoughts or favorite quotes..."></textarea><button>＋ Add Book</button></form></div><div class="section"><div id="bookList"></div></div>
 </section>
 
 <section id="family" class="page hidden">
-  <h2>Family & Home 🏡</h2>
-  <div class="card">
-    <form id="familyForm">
-      <label>Home or Family Task</label>
-      <input id="familyName" placeholder="Meal plan, laundry, family activity..." required>
-      <label>Date</label>
-      <input id="familyDate" type="date">
-      <button>＋ Add to Family Planner</button>
-    </form>
-  </div>
-  <div class="section"><div id="familyList"></div></div>
+  <h2>Family & Home 🏡</h2><div class="card"><h3>Add a Family Task</h3><form id="familyForm"><label>Task</label><input id="familyName" placeholder="Meal prep, laundry, appointment..." required><label>Date</label><input id="familyDate" type="date" required><button>＋ Add Task</button></form></div><div class="section"><div id="familyList"></div></div>
 </section>
 
 <section id="goals" class="page hidden">
-  <h2>My 2027 Goals ✨</h2>
-  <div class="card">
-    <form id="goalForm">
-      <label>My Goal</label>
-      <input id="goalName" placeholder="What do I want to achieve?" required>
-      <label>Why is this important to me?</label>
-      <textarea id="goalWhy"></textarea>
-      <label>First little step</label>
-      <input id="goalStep">
-      <button>＋ Add Goal</button>
-    </form>
-  </div>
-  <div class="section"><div id="goalList"></div></div>
+  <h2>My 2027 Goals ✨</h2><div class="card"><h3>Add a Goal</h3><form id="goalForm"><label>Goal</label><input id="goalName" placeholder="Something I want to achieve" required><label>Why it matters to me</label><textarea id="goalWhy" placeholder="Why is this important?"></textarea><label>First little step</label><input id="goalStep"><button>＋ Add Goal</button></form></div><div class="section"><div id="goalList"></div></div>
 </section>
 
 <section id="settings" class="page hidden">
-  <h2>My Settings ⚙️</h2>
-  <div class="card">
-    <p>Your information is saved in this browser on this device.</p>
-    <button class="secondary" onclick="exportData()">Download My Backup</button>
-    <p class="muted">Save a backup regularly, especially before clearing your browser data or changing devices.</p>
-    <hr>
-    <h3>Restore Backup</h3>
-    <input type="file" id="restoreFile" accept=".json">
-    <button class="secondary" onclick="restoreData()">Restore My Data</button>
-    <p class="muted">Restoring a backup replaces your current app data.</p>
-    <hr>
-    <button class="delete" onclick="clearData()">Reset All App Data</button>
-  </div>
+  <h2>My Settings ⚙️</h2><div class="card"><p>Your information is saved in this browser on this device.</p><button class="secondary" onclick="exportData()">Download My Backup</button><p class="muted">Save a backup regularly, especially before clearing your browser data or changing devices.</p><hr><h3>Restore Backup</h3><input type="file" id="restoreFile" accept=".json"><button class="secondary" onclick="restoreData()">Restore My Data</button><p class="muted">Restoring a backup replaces your current app data.</p><hr><button class="delete" onclick="clearData()">Reset All App Data</button></div>
 </section>
 
-<footer>Made with love 🍷 My Little World 2027</footer>
+<footer>Made with love ♡ My Little World 2027</footer>
 </div>
 
 <nav class="nav">
-  <button class="active" onclick="showPage('home',this)">🏠 Home</button>
-  <button onclick="showPage('money',this)">💰 Money</button>
-  <button onclick="showPage('budget',this)">🧾 Budget</button>
-  <button onclick="showPage('debts',this)">💳 Debt</button>
-  <button onclick="showPage('savings',this)">🐷 Savings</button>
-  <button onclick="showPage('planner',this)">📅 Planner</button>
-  <button onclick="showPage('habits',this)">🌸 Habits</button>
-  <button onclick="showPage('faith',this)">📖 Faith</button>
-  <button onclick="showPage('journal',this)">✍️ Journal</button>
-  <button onclick="showPage('books',this)">📚 Books</button>
-  <button onclick="showPage('family',this)">🏡 Family</button>
-  <button onclick="showPage('goals',this)">✨ Goals</button>
-  <button onclick="showPage('settings',this)">⚙️ Settings</button>
+<button class="active" onclick="showPage('home',this)">🏠 Home</button><button onclick="showPage('money',this)">💰 Money</button><button onclick="showPage('budget',this)">🧾 Budget</button><button onclick="showPage('debts',this)">💳 Debt</button><button onclick="showPage('savings',this)">🐷 Savings</button><button onclick="showPage('planner',this)">📅 Planner</button><button onclick="showPage('habits',this)">🌸 Habits</button><button onclick="showPage('faith',this)">📖 Faith</button><button onclick="showPage('journal',this)">✍️ Journal</button><button onclick="showPage('books',this)">📚 Books</button><button onclick="showPage('family',this)">🏡 Family</button><button onclick="showPage('goals',this)">✨ Goals</button><button onclick="showPage('settings',this)">⚙️ Settings</button>
 </nav>
 
 <script>
 const KEY="myLittleWorld2027";
-let data=JSON.parse(localStorage.getItem(KEY)||"null")||{
- transactions:[],budgets:[],debts:[],savings:[],tasks:[],
- habits:[],faith:[],journals:[],books:[],family:[],goals:[]
-};
+let data=JSON.parse(localStorage.getItem(KEY)||"null")||{transactions:[],budgets:[],debts:[],savings:[],tasks:[],habits:[],faith:[],journals:[],books:[],family:[],goals:[]};
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(Number(n)||0);
 const today=()=>new Date().toISOString().slice(0,10);
 $("today").textContent=new Date().toLocaleDateString("en-CA",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 ["txDate","taskDate","journalDate","familyDate"].forEach(id=>$(id).value=today());
-
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
-function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
- $(id).classList.remove("hidden");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- else [...document.querySelectorAll(".nav button")].find(b=>b.textContent.includes("Home"))?.classList.add("active");
- render();
- window.scrollTo(0,0);
-}
+function showPage(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");else [...document.querySelectorAll(".nav button")].find(b=>b.textContent.includes("Home"))?.classList.add("active");render();window.scrollTo(0,0);}
 function addItem(arr,obj){data[arr].push({...obj,id:Date.now()+Math.random()});save();}
 function removeItem(arr,id){data[arr]=data[arr].filter(x=>x.id!==id);save();}
 function toggleItem(arr,id){let x=data[arr].find(x=>x.id===id);if(x)x.done=!x.done;save();}
-function list(arr,id,fn){
- $(id).innerHTML=data[arr].length?data[arr].map(x=>fn(x)).join(""):'<p class="muted">Nothing here yet. Add your first entry above 🌷</p>';
-}
-function itemCard(title,sub,buttons=""){
- return `<div class="item"><strong>${title}</strong><small>${sub||""}</small>${buttons}</div>`;
-}
+function list(arr,id,fn){$(id).innerHTML=data[arr].length?data[arr].map(x=>fn(x)).join(""):'<p class="muted">Nothing here yet. Add your first entry above 🌷</p>';}
+function itemCard(title,sub,buttons=""){return `<div class="item"><strong>${title}</strong><small>${sub||""}</small>${buttons}</div>`;}
 function del(arr,id){return `<button class="delete" onclick="removeItem('${arr}',${id})">Delete</button>`;}
 function render(){
- const month=today().slice(0,7);
- const tx=data.transactions.filter(t=>t.date?.startsWith(month));
- const income=tx.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
- const expense=tx.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
- $("income").textContent=money(income);
- $("expenses").textContent=money(expense);
- $("balance").textContent=money(income-expense);
- $("debtTotal").textContent=money(data.debts.reduce((s,d)=>s+d.amount,0));
- $("savingTotal").textContent=money(data.savings.reduce((s,d)=>s+d.current,0));
- $("transactionCount").textContent=tx.length;
- list("transactions","transactionList",t=>itemCard(
-  t.name,`${t.date} · ${t.category} · ${t.type}`,
-  `<div class="row"><strong class="${t.type==="income"?"positive":"negative"}">${t.type==="income"?"+":"−"}${money(t.amount)}</strong>${del("transactions",t.id)}</div>`
- ));
- list("budgets","budgetList",b=>{
-  const spent=tx.filter(t=>t.type==="expense"&&t.category.toLowerCase()===b.name.toLowerCase()).reduce((s,t)=>s+t.amount,0);
-  const pct=Math.min(100,b.amount?spent/b.amount*100:0);
-  return itemCard(b.name,`${money(spent)} spent of ${money(b.amount)}`,
-   `<div class="progress"><div style="width:${pct}%"></div></div><small>${pct.toFixed(0)}% used</small>${del("budgets",b.id)}`);
- });
- list("debts","debtList",d=>itemCard(d.name,`Rate: ${d.rate}% · Minimum: ${money(d.minimum)}`,
-  `<div class="row"><strong>${money(d.amount)}</strong>${del("debts",d.id)}</div>`));
- list("savings","savingList",s=>{
-  let pct=Math.min(100,s.target?s.current/s.target*100:0);
-  return itemCard(s.name,`${money(s.current)} saved of ${money(s.target)}`,
-   `<div class="progress"><div style="width:${pct}%"></div></div><small>${pct.toFixed(0)}% complete</small>${del("savings",s.id)}`);
- });
- list("tasks","taskList",t=>itemCard(t.name,t.date,
-  `<div class="row"><button class="secondary" onclick="toggleItem('tasks',${t.id})">${t.done?"✓ Done":"Mark Done"}</button>${del("tasks",t.id)}</div>`));
- $("todayTasks").innerHTML=data.tasks.filter(t=>t.date===today()).map(t=>
-  `<div class="item">${t.done?"✓":"○"} ${t.name}</div>`).join("")||'<p class="muted">No tasks today. Enjoy a little breathing room 💗</p>';
- $("spendingSummary").innerHTML=[...new Set(tx.filter(t=>t.type==="expense").map(t=>t.category))].map(c=>{
-  let total=tx.filter(t=>t.type==="expense"&&t.category===c).reduce((s,t)=>s+t.amount,0);
-  return `<div class="item">${c}<strong>${money(total)}</strong></div>`;
- }).join("")||'<p class="muted">Your spending summary will appear here.</p>';
- list("habits","habitList",h=>itemCard(h.name,"Small steps, every day.",
-  `<button class="secondary" onclick="toggleItem('habits',${h.id})">${h.done?"✓ Today's done":"Mark Today's Done"}</button>${del("habits",h.id)}`));
- list("faith","faithList",f=>itemCard(f.reading,f.date,
-  `<p>${f.note||""}</p><p><small>Prayer: ${f.prayer||""}</small></p><p><small>Gratitude: ${f.gratitude||""}</small></p>${del("faith",f.id)}`));
- list("journals","journalList",j=>itemCard(j.date+" · "+j.mood,j.text,
-  `<p>${j.remember||""}</p>${del("journals",j.id)}`));
- list("books","bookList",b=>itemCard(b.name,b.author+" · "+b.status,
-  `<p>${b.notes||""}</p>${del("books",b.id)}`));
- list("family","familyList",f=>itemCard(f.name,f.date,
-  `<div class="row"><button class="secondary" onclick="toggleItem('family',${f.id})">${f.done?"✓ Done":"Mark Done"}</button>${del("family",f.id)}</div>`));
- list("goals","goalList",g=>itemCard(g.name,"Why: "+g.why,
-  `<p>First step: ${g.step||"One little step at a time"}</p><button class="secondary" onclick="toggleItem('goals',${g.id})">${g.done?"✓ Achieved":"Mark Achieved"}</button>${del("goals",g.id)}`));
+ const month=today().slice(0,7),tx=data.transactions.filter(t=>t.date?.startsWith(month));
+ const income=tx.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),expense=tx.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
+ $("income").textContent=money(income);$("expenses").textContent=money(expense);$("balance").textContent=money(income-expense);
+ $("debtTotal").textContent=money(data.debts.reduce((s,d)=>s+d.amount,0));$("savingTotal").textContent=money(data.savings.reduce((s,d)=>s+d.current,0));$("transactionCount").textContent=tx.length;
+ list("transactions","transactionList",t=>itemCard(t.name,`${t.date} · ${t.category} · ${t.type}`,`<div class="row"><strong class="${t.type==="income"?"positive":"negative"}">${t.type==="income"?"+":"−"}${money(t.amount)}</strong>${del("transactions",t.id)}</div>`));
+ list("budgets","budgetList",b=>{const spent=tx.filter(t=>t.type==="expense"&&t.category.toLowerCase()===b.name.toLowerCase()).reduce((s,t)=>s+t.amount,0),pct=Math.min(100,b.amount?spent/b.amount*100:0);return itemCard(b.name,`${money(spent)} spent of ${money(b.amount)}`,`<div class="progress"><div style="width:${pct}%"></div></div><small>${pct.toFixed(0)}% used</small>${del("budgets",b.id)}`);});
+ list("debts","debtList",d=>itemCard(d.name,`Rate: ${d.rate}% · Minimum: ${money(d.minimum)}`,`<div class="row"><strong>${money(d.amount)}</strong>${del("debts",d.id)}</div>`));
+ list("savings","savingList",s=>{let pct=Math.min(100,s.target?s.current/s.target*100:0);return itemCard(s.name,`${money(s.current)} saved of ${money(s.target)}`,`<div class="progress"><div style="width:${pct}%"></div></div><small>${pct.toFixed(0)}% complete</small>${del("savings",s.id)}`);});
+ list("tasks","taskList",t=>itemCard(t.name,t.date,`<div class="row"><button class="secondary" onclick="toggleItem('tasks',${t.id})">${t.done?"✓ Done":"Mark Done"}</button>${del("tasks",t.id)}</div>`));
+ $("todayTasks").innerHTML=data.tasks.filter(t=>t.date===today()).map(t=>`<div class="item">${t.done?"✓":"○"} ${t.name}</div>`).join("")||'<p class="muted">No tasks today. Enjoy a little breathing room 💗</p>';
+ $("spendingSummary").innerHTML=[...new Set(tx.filter(t=>t.type==="expense").map(t=>t.category))].map(c=>{let total=tx.filter(t=>t.type==="expense"&&t.category===c).reduce((s,t)=>s+t.amount,0);return `<div class="item">${c}<strong>${money(total)}</strong></div>`;}).join("")||'<p class="muted">Your spending summary will appear here.</p>';
+ list("habits","habitList",h=>itemCard(h.name,"Small steps, every day.",`<button class="secondary" onclick="toggleItem('habits',${h.id})">${h.done?"✓ Today's done":"Mark Today's Done"}</button>${del("habits",h.id)}`));
+ list("faith","faithList",f=>itemCard(f.reading,f.date,`<p>${f.note||""}</p><p><small>Prayer: ${f.prayer||""}</small></p><p><small>Gratitude: ${f.gratitude||""}</small></p>${del("faith",f.id)}`));
+ list("journals","journalList",j=>itemCard(j.date+" · "+j.mood,j.text,`<p>${j.remember||""}</p>${del("journals",j.id)}`));
+ list("books","bookList",b=>itemCard(b.name,b.author+" · "+b.status,`<p>${b.notes||""}</p>${del("books",b.id)}`));
+ list("family","familyList",f=>itemCard(f.name,f.date,`<div class="row"><button class="secondary" onclick="toggleItem('family',${f.id})">${f.done?"✓ Done":"Mark Done"}</button>${del("family",f.id)}</div>`));
+ list("goals","goalList",g=>itemCard(g.name,"Why: "+g.why,`<p>First step: ${g.step||"One little step at a time"}</p><button class="secondary" onclick="toggleItem('goals',${g.id})">${g.done?"✓ Achieved":"Mark Achieved"}</button>${del("goals",g.id)}`));
 }
 $("transactionForm").onsubmit=e=>{e.preventDefault();addItem("transactions",{name:$("txName").value,amount:+$("txAmount").value,type:$("txType").value,category:$("txCategory").value,date:$("txDate").value});e.target.reset();$("txDate").value=today();};
 $("budgetForm").onsubmit=e=>{e.preventDefault();addItem("budgets",{name:$("budgetName").value,amount:+$("budgetAmount").value});e.target.reset();};
@@ -421,22 +212,9 @@ $("journalForm").onsubmit=e=>{e.preventDefault();addItem("journals",{date:$("jou
 $("bookForm").onsubmit=e=>{e.preventDefault();addItem("books",{name:$("bookName").value,author:$("bookAuthor").value,status:$("bookStatus").value,notes:$("bookNotes").value});e.target.reset();};
 $("familyForm").onsubmit=e=>{e.preventDefault();addItem("family",{name:$("familyName").value,date:$("familyDate").value,done:false});e.target.reset();};
 $("goalForm").onsubmit=e=>{e.preventDefault();addItem("goals",{name:$("goalName").value,why:$("goalWhy").value,step:$("goalStep").value,done:false});e.target.reset();};
-function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-little-world-backup.json";a.click();URL.revokeObjectURL(a.href);
-}
-function restoreData(){
- const file=$("restoreFile").files[0];if(!file)return alert("Please choose a backup file first.");
- const reader=new FileReader();reader.onload=()=>{
- try{data=JSON.parse(reader.result);save();alert("Backup restored! 🌷");}
- catch(e){alert("That file is not a valid backup.");}
- };reader.readAsText(file);
-}
-function clearData(){
- if(confirm("This will delete all your saved app data from this browser. Download a backup first. Continue?")){
-  localStorage.removeItem(KEY);data={transactions:[],budgets:[],debts:[],savings:[],tasks:[],habits:[],faith:[],journals:[],books:[],family:[],goals:[]};save();
- }
-}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-little-world-backup.json";a.click();URL.revokeObjectURL(a.href);}
+function restoreData(){const file=$("restoreFile").files[0];if(!file)return alert("Please choose a backup file first.");const reader=new FileReader();reader.onload=()=>{try{data=JSON.parse(reader.result);save();alert("Backup restored! 🌷");}catch(e){alert("That file is not a valid backup.");}};reader.readAsText(file);}
+function clearData(){if(confirm("This will delete all your saved app data from this browser. Download a backup first. Continue?")){localStorage.removeItem(KEY);data={transactions:[],budgets:[],debts:[],savings:[],tasks:[],habits:[],faith:[],journals:[],books:[],family:[],goals:[]};save();}}
 render();
 </script>
 </body>
