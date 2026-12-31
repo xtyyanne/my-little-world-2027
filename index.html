@@ -138,7 +138,7 @@ label{font-size:12px;color:var(--muted)}
 <div class="card"><h2>Today's Little Wins ✨</h2><div id="dashHabitList"></div><button class="btn light" onclick="showPage('habits')">Open Habit Tracker</button></div>
 <div class="card"><h2>3 Things I'm Grateful For 🤍</h2><div id="dashGratitude"></div><button class="btn light" onclick="showPage('gratitude')">Write Today's Gratitude</button></div>
 </div>
-<div class="card"><h2>Currently Reading 📚</h2><div id="dashBook"></div><button class="btn light" onclick="showPage('books')">Open My Book Library</button></div>
+<div class="card"><h2>Currently Reading / Listening 🎧</h2><div id="dashBook"></div><button class="btn light" onclick="showPage('books')">Open My Book Library</button></div>
 <div class="card"><h2>My Savings Dreams 🐷</h2><div id="dashSavingsList"></div><button class="btn light" onclick="showPage('savings')">View Savings</button></div>
 </section>
 
@@ -196,40 +196,42 @@ label{font-size:12px;color:var(--muted)}
 </section>
 
 <section class="page" id="books">
-<h1>My Book Library 📚</h1><p class="subtitle">Collect your books, track your progress, and celebrate every finished story.</p>
-<div class="card"><h2>Add a Book</h2>
+<h1>My Book & Audiobook Library 📚🎧</h1><p class="subtitle">Read when you can, listen when you're busy. Every story counts.</p>
+<div class="card"><h2>Add a Book or Audiobook</h2>
 <form id="bookForm">
-<div class="field"><label>Book Title</label><input id="bookTitle" required placeholder="Book title"></div>
+<div class="field full"><label>Title</label><input id="bookTitle" required placeholder="Book or audiobook title"></div>
 <div class="field"><label>Author</label><input id="bookAuthor" placeholder="Author name"></div>
-<div class="field"><label>Total Pages</label><input id="bookTotal" type="number" min="1" placeholder="Optional"></div>
-<div class="field"><label>Current Page</label><input id="bookPage" type="number" min="0" value="0"></div>
-<div class="field"><label>Book Shelf</label><select id="bookStatus"><option value="To Be Read">To Be Read (TBR)</option><option value="Currently Reading">Currently Reading</option><option value="Finished">Finished</option></select></div>
+<div class="field"><label>Format</label><select id="bookFormat" onchange="updateBookFields()"><option value="Book">Physical Book / Ebook 📖</option><option value="Audiobook">Audiobook 🎧</option></select></div>
+<div class="field"><label id="totalLabel">Total Pages</label><input id="bookTotal" type="number" min="1" placeholder="Optional"></div>
+<div class="field"><label id="progressLabel">Current Page</label><input id="bookPage" type="number" min="0" value="0"></div>
+<div class="field"><label>Book Shelf</label><select id="bookStatus"><option value="To Be Read">To Be Read / Listened To</option><option value="Currently Reading">Currently Reading / Listening</option><option value="Finished">Finished</option></select></div>
 <div class="field"><label>Book Cover</label><input id="bookCover" type="file" accept="image/*"></div>
 <div class="field full"><label>Notes or Review</label><textarea id="bookNotes" placeholder="Your thoughts about this book..."></textarea></div>
-<button class="btn full">♡ Add Book</button>
+<button class="btn full">♡ Add to Library</button>
 </form>
+<p class="empty">For audiobooks, enter the total length and your listening progress in minutes. For example, a 600-minute audiobook with 150 minutes listened is 25% complete.</p>
 </div>
 
 <div class="grid">
-<div class="card"><div class="metric-label">Currently Reading</div><div class="metric" id="countReading">0</div></div>
-<div class="card"><div class="metric-label">Finished Books</div><div class="metric" id="countFinished">0</div></div>
-<div class="card"><div class="metric-label">To Be Read</div><div class="metric" id="countTBR">0</div></div>
+<div class="card"><div class="metric-label">Currently Reading / Listening</div><div class="metric" id="countReading">0</div></div>
+<div class="card"><div class="metric-label">Finished Books & Audiobooks</div><div class="metric" id="countFinished">0</div></div>
+<div class="card"><div class="metric-label">To Be Read / Listened To</div><div class="metric" id="countTBR">0</div></div>
 </div>
 
 <div class="card">
-<div class="shelf-head"><h2>📖 Currently Reading</h2><span class="count" id="readingBadge">0 books</span></div>
+<div class="shelf-head"><h2>📖🎧 Currently Reading / Listening</h2><span class="count" id="readingBadge">0 items</span></div>
 <div class="book-grid" id="readingShelf"></div>
 </div>
 
 <div class="card">
-<div class="shelf-head"><h2>🌸 Finished Books</h2><span class="count" id="finishedBadge">0 books</span></div>
+<div class="shelf-head"><h2>🌸 Finished Books & Audiobooks</h2><span class="count" id="finishedBadge">0 items</span></div>
 <p class="subtitle">Tap a cover to see its details.</p>
 <div class="shelf-gallery" id="finishedShelf"></div>
 </div>
 
 <div class="card">
-<div class="shelf-head"><h2>🎀 To Be Read (TBR)</h2><span class="count" id="tbrBadge">0 books</span></div>
-<p class="subtitle">Your beautiful reading wishlist. Tap a cover to view or move a book.</p>
+<div class="shelf-head"><h2>🎀 To Be Read / Listened To</h2><span class="count" id="tbrBadge">0 items</span></div>
+<p class="subtitle">Your beautiful reading and listening wishlist. Tap a cover to view or move an item.</p>
 <div class="shelf-gallery" id="tbrShelf"></div>
 </div>
 </section>
@@ -255,7 +257,7 @@ const money=n=>Number(n||0).toLocaleString("en-CA",{style:"currency",currency:"C
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let data;
 function fresh(){return{income:0,transactions:[],budgets:[],debts:[],savings:[],habits:[],gratitude:{},journals:[],books:[],goals:{}}}
-function load(){try{data={...fresh(),...JSON.parse(localStorage.getItem(KEY)||"{}")};data.books=(data.books||[]).map(b=>({...b,status:normalizeStatus(b.status)}))}catch(e){data=fresh()}}
+function load(){try{data={...fresh(),...JSON.parse(localStorage.getItem(KEY)||"{}")};data.books=(data.books||[]).map(b=>({...b,status:normalizeStatus(b.status),format:b.format||"Book"}))}catch(e){data=fresh()}}
 function normalizeStatus(s){if(s==="Finished")return"Finished";if(s==="Currently Reading"||s==="Reading")return"Currently Reading";return"To Be Read"}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert("Storage is full. Download a backup and consider removing some cover images.")}render()}
 function toggleMenu(){sidebar.classList.toggle("open");overlay.classList.toggle("open")}
@@ -263,6 +265,14 @@ function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.
 function monthItems(){return data.transactions.filter(t=>t.date&&t.date.slice(0,7)===today().slice(0,7))}
 function totals(){let ts=monthItems();return{income:ts.filter(t=>t.type==="income").reduce((a,t)=>a+ +t.amount,0),spent:ts.filter(t=>t.type==="expense").reduce((a,t)=>a+ +t.amount,0)}}
 function habitDone(h,date){return!!(h.log&&h.log[date])}
+function isAudio(b){return b.format==="Audiobook"}
+function progressValue(b){return Number(b.page||0)}
+function progressTotal(b){return Number(b.total||0)}
+function progressPercent(b){let total=progressTotal(b);return total?Math.min(100,progressValue(b)/total*100):0}
+function progressUnit(b){return isAudio(b)?"minutes":"pages"}
+function progressText(b){return isAudio(b)?`${progressValue(b)} / ${progressTotal(b)} minutes listened`:`${progressValue(b)} / ${progressTotal(b)} pages`}
+function formatIcon(b){return isAudio(b)?"🎧":"📖"}
+function updateBookFields(){let audio=bookFormat.value==="Audiobook";totalLabel.textContent=audio?"Total Duration (minutes)":"Total Pages";progressLabel.textContent=audio?"Minutes Listened":"Current Page";bookTotal.placeholder=audio?"Example: 600 minutes":"Optional";bookPage.placeholder=audio?"Example: 150 minutes":"Current page"}
 function render(){
 let t=totals(),saved=data.savings.reduce((a,s)=>a+ +s.current,0),debt=data.debts.reduce((a,d)=>a+ +d.balance,0);
 dashIncome.textContent=money(t.income||data.income);dashSpend.textContent=money(t.spent);dashLeft.textContent=money((t.income||data.income)-t.spent);dashSavings.textContent=money(saved);dashDebt.textContent=money(debt);
@@ -270,7 +280,7 @@ budgetIncome.value=data.income||0;bIncome.textContent=money(t.income||data.incom
 let done=data.habits.filter(h=>habitDone(h,today())).length;dashHabits.textContent=done+" / "+data.habits.length;dashHabitBar.style.width=(data.habits.length?done/data.habits.length*100:0)+"%";
 dashHabitList.innerHTML=data.habits.map(h=>`<div class="habit"><input type="checkbox" ${habitDone(h,today())?"checked":""} onchange="toggleHabit('${h.id}','${today()}')"><span>${esc(h.name)}</span></div>`).join("")||"<p class='empty'>Add your daily habits to get started.</p>";
 let g=data.gratitude[today()]||{};dashGratitude.innerHTML=[g.one,g.two,g.three].filter(Boolean).map(x=>`<div class="list-item">${esc(x)}</div>`).join("")||"<p class='empty'>Your three little blessings are waiting to be written.</p>";
-let current=data.books.find(b=>b.status==="Currently Reading");dashBook.innerHTML=current?bookHTML(current,false):"<p class='empty'>Choose a book from your library and mark it Currently Reading.</p>";
+let current=data.books.find(b=>b.status==="Currently Reading");dashBook.innerHTML=current?bookHTML(current,false):"<p class='empty'>Choose a book or audiobook from your library and mark it Currently Reading / Listening.</p>";
 dashSavingsList.innerHTML=data.savings.slice(0,4).map(s=>savingHTML(s)).join("")||"<p class='empty'>Create your first savings dream.</p>";
 moneyList.innerHTML=[...data.transactions].reverse().map((x,i)=>`<div class="list-item row"><div><b>${esc(x.category)}</b><br><small>${esc(x.date)} · ${esc(x.note)}</small></div><span class="amount ${x.type==="income"?"positive":"negative"}">${x.type==="income"?"+":"−"}${money(x.amount)} <button class="btn small danger" onclick="removeItem('transactions',${data.transactions.length-1-i})">×</button></span></div>`).join("")||"<p class='empty'>No transactions yet.</p>";
 budgetList.innerHTML=data.budgets.map((b,i)=>{let spent=monthItems().filter(x=>x.type==="expense"&&x.category.toLowerCase()===b.category.toLowerCase()).reduce((a,x)=>a+ +x.amount,0);return`<div class="list-item"><div class="row"><b>${esc(b.category)}</b><span>${money(spent)} / ${money(b.amount)} <button class="btn small danger" onclick="removeItem('budgets',${i})">×</button></span></div><div class="progress"><div style="width:${Math.min(100,spent/Math.max(1,b.amount)*100)}%"></div></div></div>`}).join("")||"<p class='empty'>Add your monthly categories.</p>";
@@ -288,18 +298,18 @@ goalList.innerHTML=Object.values(data.goals).map(g=>`<div class="list-item row">
 function renderBooks(){
 let reading=data.books.filter(b=>b.status==="Currently Reading"),finished=data.books.filter(b=>b.status==="Finished"),tbr=data.books.filter(b=>b.status==="To Be Read");
 countReading.textContent=reading.length;countFinished.textContent=finished.length;countTBR.textContent=tbr.length;
-readingBadge.textContent=reading.length+" books";finishedBadge.textContent=finished.length+" books";tbrBadge.textContent=tbr.length+" books";
-readingShelf.innerHTML=reading.map((b)=>bookTile(b)).join("")||"<p class='empty'>No books in progress. Pick one from your TBR shelf to start reading.</p>";
-finishedShelf.innerHTML=finished.map(b=>galleryBook(b)).join("")||"<p class='empty'>Your finished books will be collected here. Keep reading! ♡</p>";
-tbrShelf.innerHTML=tbr.map(b=>galleryBook(b)).join("")||"<p class='empty'>Your TBR shelf is empty. Add books you want to read next.</p>";
+readingBadge.textContent=reading.length+" items";finishedBadge.textContent=finished.length+" items";tbrBadge.textContent=tbr.length+" items";
+readingShelf.innerHTML=reading.map(b=>bookTile(b)).join("")||"<p class='empty'>No books or audiobooks in progress. Pick one from your TBR shelf to start.</p>";
+finishedShelf.innerHTML=finished.map(b=>galleryBook(b)).join("")||"<p class='empty'>Your finished books and audiobooks will be collected here. Keep going! ♡</p>";
+tbrShelf.innerHTML=tbr.map(b=>galleryBook(b)).join("")||"<p class='empty'>Your TBR shelf is empty. Add books or audiobooks you want next.</p>";
 }
-function galleryBook(b){let i=data.books.indexOf(b);return`<div class="gallery-book" onclick="openBookModal(${i})" title="${esc(b.title)}">${b.cover?`<img class="gallery-cover" src="${b.cover}" alt="${esc(b.title)}">`:`<div class="gallery-placeholder">♡<br>${esc(b.title)}</div>`}<div class="gallery-title">${esc(b.title)}</div></div>`}
+function galleryBook(b){let i=data.books.indexOf(b);return`<div class="gallery-book" onclick="openBookModal(${i})" title="${esc(b.title)}">${b.cover?`<img class="gallery-cover" src="${b.cover}" alt="${esc(b.title)}">`:`<div class="gallery-placeholder">${formatIcon(b)}<br>${esc(b.title)}</div>`}<div class="gallery-title">${formatIcon(b)} ${esc(b.title)}</div></div>`}
 function bookTile(b){let i=data.books.indexOf(b);return`<div class="book-tile">${bookHTML(b,true,i)}<div class="book-actions"><button class="btn small light" onclick="changeBookStatus(${i})">Move Shelf</button><button class="btn small danger" onclick="removeItem('books',${i})">Delete</button></div></div>`}
-function bookHTML(b,full=false,i=0){let p=b.total?Math.min(100,b.page/b.total*100):0;return`<div class="book-card"><div>${b.cover?`<img class="book-cover" src="${b.cover}">`:`<div class="cover-placeholder">♡<br>Book</div>`}</div><div class="book-info"><h3>${esc(b.title)}</h3><p>${esc(b.author||"")}</p><small>${esc(b.status)}${b.total?" · "+b.page+" / "+b.total+" pages":""}</small><div class="progress"><div style="width:${p}%"></div></div><b>${p.toFixed(0)}% complete</b>${b.notes?`<p>${esc(b.notes)}</p>`:""}${full?`<form onsubmit="updateBook(event,${i})"><div class="field"><label>Current Page</label><input type="number" min="0" id="page${i}" value="${b.page}"></div><div class="field"><label>Total Pages</label><input type="number" min="1" id="total${i}" value="${b.total||""}"></div><div class="field"><label>Status</label><select id="status${i}"><option ${b.status==="Currently Reading"?"selected":""}>Currently Reading</option><option ${b.status==="To Be Read"?"selected":""}>To Be Read</option><option ${b.status==="Finished"?"selected":""}>Finished</option></select></div><button class="btn small">Save Progress</button></form>`:""}</div></div>`}
-function openBookModal(i){let b=data.books[i];if(!b)return;let p=b.total?Math.min(100,b.page/b.total*100):0;bookModalContent.innerHTML=`<div>${b.cover?`<img class="book-cover" src="${b.cover}">`:`<div class="cover-placeholder">♡<br>Book</div>`}</div><h2>${esc(b.title)}</h2><p style="text-align:center">${esc(b.author||"")}</p><p style="text-align:center">${esc(b.status)}</p><p>${esc(b.notes||"No notes yet.")}</p>${b.total?`<p>${b.page} / ${b.total} pages · ${p.toFixed(0)}% completed</p>`:""}<div class="field"><label>Move to shelf</label><select id="modalStatus"><option ${b.status==="To Be Read"?"selected":""}>To Be Read</option><option ${b.status==="Currently Reading"?"selected":""}>Currently Reading</option><option ${b.status==="Finished"?"selected":""}>Finished</option></select></div><div class="modal-actions"><button class="btn" onclick="saveModalStatus(${i})">Save Shelf</button><button class="btn light" onclick="closeBookModal()">Close</button><button class="btn danger" onclick="deleteBookFromModal(${i})">Delete Book</button></div>`;bookModal.classList.add("open")}
+function bookHTML(b,full=false,i=0){let p=progressPercent(b),unit=progressUnit(b);return`<div class="book-card"><div>${b.cover?`<img class="book-cover" src="${b.cover}">`:`<div class="cover-placeholder">${formatIcon(b)}<br>${isAudio(b)?"Audio":"Book"}</div>`}</div><div class="book-info"><h3>${formatIcon(b)} ${esc(b.title)}</h3><p>${esc(b.author||"")}</p><small>${esc(b.status)} · ${esc(b.format||"Book")}${b.total?" · "+progressText(b):""}</small><div class="progress"><div style="width:${p}%"></div></div><b>${p.toFixed(0)}% complete</b>${b.notes?`<p>${esc(b.notes)}</p>`:""}${full?`<form onsubmit="updateBook(event,${i})"><div class="field"><label>${isAudio(b)?"Minutes Listened":"Current Page"}</label><input type="number" min="0" id="page${i}" value="${b.page}"></div><div class="field"><label>${isAudio(b)?"Total Duration (minutes)":"Total Pages"}</label><input type="number" min="1" id="total${i}" value="${b.total||""}"></div><div class="field"><label>Status</label><select id="status${i}"><option ${b.status==="Currently Reading"?"selected":""}>Currently Reading</option><option ${b.status==="To Be Read"?"selected":""}>To Be Read</option><option ${b.status==="Finished"?"selected":""}>Finished</option></select></div><button class="btn small">Save Progress</button></form>`:""}</div></div>`}
+function openBookModal(i){let b=data.books[i];if(!b)return;let p=progressPercent(b);bookModalContent.innerHTML=`<div>${b.cover?`<img class="book-cover" src="${b.cover}">`:`<div class="cover-placeholder">${formatIcon(b)}<br>${isAudio(b)?"Audio":"Book"}</div>`}</div><h2>${formatIcon(b)} ${esc(b.title)}</h2><p style="text-align:center">${esc(b.author||"")}</p><p style="text-align:center">${esc(b.status)} · ${esc(b.format||"Book")}</p><p>${esc(b.notes||"No notes yet.")}</p>${b.total?`<p>${progressText(b)} · ${p.toFixed(0)}% completed</p>`:""}<div class="field"><label>Move to shelf</label><select id="modalStatus"><option ${b.status==="To Be Read"?"selected":""}>To Be Read</option><option ${b.status==="Currently Reading"?"selected":""}>Currently Reading</option><option ${b.status==="Finished"?"selected":""}>Finished</option></select></div><div class="field"><label>${isAudio(b)?"Minutes Listened":"Current Page"}</label><input type="number" min="0" id="modalProgress" value="${b.page||0}"></div><div class="field"><label>${isAudio(b)?"Total Duration (minutes)":"Total Pages"}</label><input type="number" min="1" id="modalTotal" value="${b.total||""}"></div><div class="modal-actions"><button class="btn" onclick="saveModalBook(${i})">Save Progress</button><button class="btn light" onclick="closeBookModal()">Close</button><button class="btn danger" onclick="deleteBookFromModal(${i})">Delete Book</button></div>`;bookModal.classList.add("open")}
 function closeBookModal(){bookModal.classList.remove("open")}
-function saveModalStatus(i){data.books[i].status=normalizeStatus(modalStatus.value);if(data.books[i].status==="Finished"&&data.books[i].total)data.books[i].page=data.books[i].total;save();closeBookModal()}
-function deleteBookFromModal(i){if(confirm("Delete this book?")){data.books.splice(i,1);save();closeBookModal()}}
+function saveModalBook(i){let b=data.books[i];b.status=normalizeStatus(modalStatus.value);b.page=+modalProgress.value;b.total=+modalTotal.value;if(b.status==="Finished"&&b.total)b.page=b.total;save();closeBookModal()}
+function deleteBookFromModal(i){if(confirm("Delete this book or audiobook?")){data.books.splice(i,1);save();closeBookModal()}}
 function changeBookStatus(i){let b=data.books[i];b.status=b.status==="To Be Read"?"Currently Reading":b.status==="Currently Reading"?"Finished":"To Be Read";if(b.status==="Finished"&&b.total)b.page=b.total;save()}
 function removeItem(key,i){if(confirm("Delete this entry?")){data[key].splice(i,1);save()}}
 function saveIncome(){data.income=+budgetIncome.value;save()}
@@ -320,13 +330,13 @@ savingForm.onsubmit=e=>{e.preventDefault();data.savings.push({id:Date.now(),name
 habitForm.onsubmit=e=>{e.preventDefault();data.habits.push({id:Date.now(),name:hName.value,log:{}});save();e.target.reset()};
 journalForm.onsubmit=e=>{e.preventDefault();data.journals.push({date:jDate.value,title:jTitle.value,text:jText.value});save();e.target.reset();jDate.value=today()};
 goalForm.onsubmit=e=>{e.preventDefault();let id=Date.now();data.goals[id]={id,name:goalName.value,category:goalCategory.value,date:goalDate.value,done:false};save();e.target.reset()};
-bookForm.onsubmit=async e=>{e.preventDefault();let file=bookCover.files[0],cover="";if(file)cover=await compressImage(file);data.books.push({id:Date.now(),title:bookTitle.value,author:bookAuthor.value,total:+bookTotal.value,page:+bookPage.value,status:normalizeStatus(bookStatus.value),cover,notes:bookNotes.value});save();e.target.reset()};
+bookForm.onsubmit=async e=>{e.preventDefault();let file=bookCover.files[0],cover="";if(file)cover=await compressImage(file);let audio=bookFormat.value==="Audiobook";data.books.push({id:Date.now(),title:bookTitle.value,author:bookAuthor.value,total:+bookTotal.value,page:+bookPage.value,status:normalizeStatus(bookStatus.value),format:bookFormat.value,cover,notes:bookNotes.value});save();e.target.reset();updateBookFields()};
 function compressImage(file){return new Promise(resolve=>{let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement("canvas"),scale=Math.min(1,400/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.onerror=()=>resolve("");r.readAsDataURL(file)})}
 function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="PrimeEra2027_Backup.json";a.click();URL.revokeObjectURL(url)}
-restoreFile.onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(confirm("Replace current planner data with this backup?")){data={...fresh(),...x};save();alert("Backup restored ♡")}}catch(err){alert("Invalid backup file")}};r.readAsText(f)};
+restoreFile.onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(confirm("Replace current planner data with this backup?")){data={...fresh(),...x};data.books=(data.books||[]).map(b=>({...b,format:b.format||"Book"}));save();alert("Backup restored ♡")}}catch(err){alert("Invalid backup file")}};r.readAsText(f)};
 function resetApp(){if(confirm("Are you sure? This deletes all saved planner data.")){data=fresh();save()}}
 todayDate.textContent=new Date().toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric"});
-mDate.value=today();jDate.value=today();load();render();
+mDate.value=today();jDate.value=today();load();render();updateBookFields();
 </script>
 </body>
 </html>
